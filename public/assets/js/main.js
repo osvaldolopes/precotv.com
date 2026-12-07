@@ -6,6 +6,32 @@
 * License: https://bootstrapmade.com/license/
 */
 
+(function () {
+    const INTERVALO = 20000;          // tempo de cada slide (ms)
+    const slides = document.querySelectorAll('.price-slide');
+    let atual = 0;
+
+    // Com 1 slide só, apenas recarrega para atualizar os preços
+    if (slides.length <= 1) {
+        setTimeout(() => location.reload(), 30000);
+        return;
+    }
+
+    setInterval(() => {
+        const proximo = atual + 1;
+
+        // Terminou o ciclo: recarrega a página para buscar preços atualizados
+        if (proximo >= slides.length) {
+            location.reload();
+            return;
+        }
+
+        slides[atual].classList.remove('active');
+        slides[proximo].classList.add('active');
+        atual = proximo;
+    }, INTERVALO);
+})();
+
 (function() {
   "use strict";
 
