@@ -11699,3 +11699,116 @@ body {
   font-size: 0.75rem;
   border-radius: 0.25rem !important;
 }
+
+/*--------------------------------------------------------------
+# Ajuste de responsividade para telas pequenas (mobile)
+--------------------------------------------------------------*/
+@media (max-width: 768px) {
+
+    /* sem rolagem horizontal: o card se adapta à largura da tela */
+    .table-responsive {
+        overflow-x: visible;
+    }
+
+    /* ---- Tabela vira lista de cards ---- */
+    #datatablesSimple,
+    #datatablesSimple tbody,
+    #datatablesSimple tr,
+    #datatablesSimple td {
+        display: block;
+        width: 100%;
+    }
+
+    /* rodapé repetido não é necessário no mobile */
+    #datatablesSimple tfoot {
+        display: none;
+    }
+
+    /* cabeçalho: esconde as colunas, mantém só o botão Cadastrar */
+    #datatablesSimple thead tr {
+        display: block;
+        margin-bottom: 1rem;
+    }
+    #datatablesSimple thead th {
+        display: none;
+    }
+    #datatablesSimple thead th:last-child {
+        display: block;
+        padding: 0;
+        border: 0;
+    }
+    #datatablesSimple thead th:last-child button {
+        width: 100%;
+        padding: .75rem;
+        font-size: 1rem;
+    }
+
+    /* cada linha = um card */
+    #datatablesSimple tbody tr {
+        border: 1px solid #dee2e6;
+        border-radius: .5rem;
+        margin-bottom: .75rem;
+        padding: .25rem .75rem;
+        background: #fff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+    }
+
+    /* cada célula = "Rótulo ........ valor" */
+    #datatablesSimple tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        text-align: right;
+        padding: .5rem 0;
+        border: 0;
+        border-bottom: 1px solid #f0f0f0;
+        background: transparent;
+        box-shadow: none;          /* remove o "striped" do Bootstrap */
+    }
+    #datatablesSimple tbody td:last-child {
+        border-bottom: 0;
+    }
+
+    /* rótulos das colunas */
+    #datatablesSimple tbody td::before {
+        font-weight: 600;
+        text-align: left;
+        flex: 0 0 38%;
+        color: #495057;
+    }
+    #datatablesSimple tbody td:nth-child(1)::before { content: "Código"; }
+    #datatablesSimple tbody td:nth-child(2)::before { content: "Departamento"; }
+    #datatablesSimple tbody td:nth-child(3)::before { content: "Descrição"; }
+    #datatablesSimple tbody td:nth-child(4)::before { content: "Preço"; }
+    #datatablesSimple tbody td:nth-child(5)::before { content: "Promoção"; }
+    #datatablesSimple tbody td:nth-child(6)::before { content: "Cadastro"; }
+    #datatablesSimple tbody td:nth-child(7)::before { content: "Selecionar"; }
+
+    /* ---- Controles do simple-datatables ---- */
+    .datatable-top,
+    .datatable-bottom {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: .5rem;
+    }
+    .datatable-search input {
+        width: 100%;
+    }
+    .datatable-info {
+        text-align: center;
+        margin: 0;
+    }
+    .datatable-pagination {
+        width: 100%;
+    }
+    .datatable-pagination ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .25rem;
+        padding: 0;
+        margin: 0;
+    }
+}
