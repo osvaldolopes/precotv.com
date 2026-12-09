@@ -11812,3 +11812,12 @@ body {
         margin: 0;
     }
 }
+
+@media (max-width: 576px) {
+    main h1 {
+        font-size: 1.5rem;
+    }
+    .breadcrumb {
+        font-size: .875rem;
+    }
+}

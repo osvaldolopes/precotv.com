@@ -18,20 +18,23 @@
             <div class="card mb-4">
                 <div class="card-body">
                     Aqui estão os produtos que aparecem nos monitores de cada departamento.
-                    <a target="_blank" href="{{ asset('/1?page=1') }}">Preço TV</a>
+                    <a class="d-block d-sm-inline mt-2 mt-sm-0" target="_blank" href="{{ asset('/1?page=1') }}">Preço TV</a>
                 </div>
             </div>
             <div class="card mb-4">
                 <div class="card-header">
                     <i class="fas fa-table me-1"></i>
                     Produtos Cadastrados
-                    <div class="card-body col-3">
+                    <div class="card-body col-12 col-md-6 col-lg-3">
                         <form method="GET" action="{{ route('tables') }}">
                             <select name="departamento" class="form-select" onchange="this.form.submit()">
                                 <option value="">Selecione o departamento</option>
-                                <option value="65" {{ request('departamento') == 65 ? 'selected' : '' }}>Padaria</option>
-                                <option value="38" {{ request('departamento') == 38 ? 'selected' : '' }}>Padaria/Ilha</option>
-                                <option value="37" {{ request('departamento') == 37 ? 'selected' : '' }}>Açougue</option>
+                                <option value="65" {{ request('departamento') == 65 ? 'selected' : '' }}>Padaria
+                                </option>
+                                <option value="38" {{ request('departamento') == 38 ? 'selected' : '' }}>Padaria/Ilha
+                                </option>
+                                <option value="37" {{ request('departamento') == 37 ? 'selected' : '' }}>Açougue
+                                </option>
                                 <option value="35" {{ request('departamento') == 35 ? 'selected' : '' }}>Frios</option>
                                 <option value="32" {{ request('departamento') == 32 ? 'selected' : '' }}>FLV</option>
                             </select>
@@ -39,7 +42,7 @@
                     </div>
                 </div>
                 <div class="card-body">
-                    <div class="card-body col-3">
+                    <div class="card-body col-12 col-lg-3 py-2">
                         <input type="checkbox" id="select-all"> Selecionar Todos
                     </div>
                     <form method="POST" action="{{ route('tables.deleteSelected') }}">
