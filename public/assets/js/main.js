@@ -6,6 +6,9 @@
  * License: https://bootstrapmade.com/license/
  */
 
+/**
+ * Função para alternar os slides de preços automaticamente
+ */
 (function () {
     const INTERVALO = 20000; // tempo de cada slide (ms)
     const slides = document.querySelectorAll(".price-slide");
