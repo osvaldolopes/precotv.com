@@ -8,7 +8,7 @@
     <meta name="description" content="">
     <meta name="keywords" content="">
     {{-- ATUALIZAÇÃO AUTOMATICA A CADA 30 SEGUNDOS --}}
-    <meta http-equiv="refresh" content="30">
+    {{-- <meta http-equiv="refresh" content="30"> --}}
 
     <!-- Favicons -->
 
@@ -34,7 +34,7 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js"
         integrity="sha384-vBWWzlZJ8ea9aCX4pEW3rVHjgjt7zpkNpZk+02D9phzyeVkE+jo0ieGizqPLForn" crossorigin="anonymous">
-    </script>
+    </script>   
 </head>
 
 <body>
@@ -46,10 +46,25 @@
         </div>
     </header>
     <main class="main">
+        @php
+            // quantidade de linhas por slide (na sua tela cabem ~13)
+            $porSlide = 13;
+
+            $itens = collect(
+                $mercador_views instanceof \Illuminate\Pagination\AbstractPaginator
+                    ? $mercador_views->items()
+                    : $mercador_views,
+            )
+                ->where('departament_id', $dp_id)
+                ->values();
+
+            $slides = $itens->chunk($porSlide);
+        @endphp
+
         <div class="table-main">
-            <div id="carouselExampleSlidesOnly" class="carousel slide" data-ride="carousel">
-                <div class="carousel-inner">
-                    <div class="carousel-item active">
+            <div id="price-carousel">
+                @forelse ($slides as $i => $slide)
+                    <div class="price-slide {{ $i === 0 ? 'active' : '' }}">
                         <table class="table">
                             <thead>
                                 <tr class="table-top">
@@ -59,31 +74,32 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @forelse ($mercador_views as $mercador_view)
-                                    @if ($mercador_view->departament_id == $dp_id)
-                                        <tr>
-                                            <td>{{ $mercador_view->prod_cod }}</td>
-                                            <td>{{ $mercador_view->prod_description }}</td>
-                                            <td class="table-preco">
-                                                @if ($mercador_view->PrecoOferta > 0)
-                                                    <i class="fas fa-arrow-alt-circle-down"></i> R$
-                                                    {{ $mercador_view->PrecoOferta }}
-                                                @else
-                                                    <i class="px-3"></i> R$ {{ $mercador_view->valor }}
-                                                @endif
-                                            </td>
-                                        </tr>
-                                    @endif
-                                @empty
+                                @foreach ($slide as $mercador_view)
                                     <tr>
-                                        <td>Tabela Vazia</td>
+                                        <td>{{ $mercador_view->prod_cod }}</td>
+                                        <td>{{ $mercador_view->prod_description }}</td>
+                                        <td class="table-preco">
+                                            @if ($mercador_view->PrecoOferta > 0)
+                                                <i class="fas fa-arrow-alt-circle-down"></i> R$
+                                                {{ $mercador_view->PrecoOferta }}
+                                            @else
+                                                <i class="px-3"></i> R$ {{ $mercador_view->valor }}
+                                            @endif
+                                        </td>
                                     </tr>
-                                @endforelse
+                                @endforeach
                             </tbody>
                         </table>
-                        {{-- {{ $mercador_views->links() }} --}}
                     </div>
-                </div>
+                @empty
+                    <div class="price-slide active">
+                        <table class="table">
+                            <tr>
+                                <td>Tabela Vazia</td>
+                            </tr>
+                        </table>
+                    </div>
+                @endforelse
             </div>
         </div>
 

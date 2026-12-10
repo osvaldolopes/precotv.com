@@ -74,7 +74,7 @@
                             <i class="fas fa-table me-1"></i>
                             Selecione para Cadastrar na Tabela:
                         </div>
-                        <form method="POST" action="{{ route('dashboard.create') }}">
+                        <form id="form-cadastrar" method="POST" action="{{ route('dashboard.create') }}">
                             @csrf
                             <div class="card-body">
                                 <div class="table-responsive">
@@ -134,8 +134,8 @@
                                                     <td>{{ $mercado->created_at->format('d/m/Y H:i') }}</td>
                                                     <td>
                                                         <div class="form-check form-switch">
-                                                            <input class="form-check-input" type="checkbox"
-                                                                name="mercados[]" value="{{ $mercado->id_parcials }}">
+                                                            <input class="form-check-input item-check" type="checkbox"
+                                                                data-id="{{ $mercado->id_parcials }}">
                                                         </div>
                                                     </td>
                                                 </tr>
@@ -150,13 +150,5 @@
             </div>
         </div>
     </main>
-    <script>
-        document.querySelector("form").addEventListener("submit", function(e) {
-            const checkboxes = document.querySelectorAll("input[name='mercados[]']:checked");
-            if (checkboxes.length === 0) {
-                e.preventDefault();
-                alert("Selecione pelo menos um produto antes de cadastrar.");
-            }
-        });
-    </script>
+    <script src="{{ asset('assets/js/scripts.js') }}"></script>
 @endsection

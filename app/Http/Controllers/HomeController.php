@@ -21,7 +21,8 @@ class HomeController extends Controller
 
         // Usa o valor da coluna per_page (ou o nome que você definiu) para paginação
         $mercador_views = Mercador_view::where('departament_id', $dp_id)
-            ->simplePaginate($departament->paginate);
+            ->orderBy('prod_cod')
+            ->get();
 
         return view('home', [
             'dp_id' => $dp_id,
