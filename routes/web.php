@@ -40,6 +40,10 @@ Route::get('/update', [ProductController::class, 'update'])->name('update');
 Route::get('/tables', [MercadorViewController::class, 'tables'])->name('tables');
 Route::delete('/tables/delete-selected', [ProductController::class, 'deleteSelected'])->name('tables.deleteSelected');
 
+//PUBLICITY
+//Route::get('/dashboard', [MercadorController::class, 'dashboard'])->name('dashboard');
+
+
 
 //MENSAGENS
 Route::get('/message', [MessageController::class, 'message'])->name('message');
