@@ -8,6 +8,7 @@ use App\Http\Controllers\MercadorViewController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\MessageController;
+use App\Http\Controllers\PublicityController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -41,8 +42,7 @@ Route::get('/tables', [MercadorViewController::class, 'tables'])->name('tables')
 Route::delete('/tables/delete-selected', [ProductController::class, 'deleteSelected'])->name('tables.deleteSelected');
 
 //PUBLICITY
-//Route::get('/dashboard', [MercadorController::class, 'dashboard'])->name('dashboard');
-
+Route::get('/publicity', [PublicityController::class, 'publicity'])->name('publicity');
 
 
 //MENSAGENS
