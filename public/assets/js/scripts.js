@@ -121,3 +121,63 @@ window.addEventListener('DOMContentLoaded', event => {
     }
 
 });
+
+
+(function() {
+    var carrossel = document.getElementById('price-carousel');
+    var slides = document.querySelectorAll('.price-slide');
+    var pontos = document.querySelectorAll('.ponto');
+
+    // valores enviados pela view através de atributos data-*
+    var proximaPagina = carrossel.dataset.proximaPagina || null;
+    var tempo = Number(carrossel.dataset.segundos || 10) * 1000;
+
+    var atual = 0;
+    var inicio = Date.now();
+
+    function mostrar(n) {
+        slides[atual].classList.remove('active');
+        if (pontos[atual]) pontos[atual].classList.remove('active');
+        atual = n;
+        slides[atual].classList.add('active');
+        if (pontos[atual]) pontos[atual].classList.add('active');
+    }
+
+    function continuar() {
+        mostrar((atual + 1) % slides.length);
+        setTimeout(avancar, tempo);
+    }
+
+    function avancar() {
+        var ultimo = atual === slides.length - 1;
+
+        // recarrega para buscar preços novos, só se o servidor responder
+        if (ultimo && (proximaPagina || Date.now() - inicio >= 30000)) {
+            var destino = proximaPagina || window.location.href;
+
+            fetch(destino, {
+                    cache: 'no-store'
+                })
+                .then(function(r) {
+                    if (!r.ok) throw new Error(r.status);
+                    window.location.replace(destino);
+                })
+                .catch(continuar);
+            return;
+        }
+
+        continuar();
+    }
+
+    function relogio() {
+        document.getElementById('relogio').textContent =
+            new Date().toLocaleString('pt-BR', {
+                dateStyle: 'short',
+                timeStyle: 'short'
+            });
+    }
+
+    relogio();
+    setInterval(relogio, 1000);
+    setTimeout(avancar, tempo);
+})();

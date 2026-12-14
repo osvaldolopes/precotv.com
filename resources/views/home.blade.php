@@ -5,149 +5,76 @@
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Preço TV</title>
-    <meta name="description" content="">
-    <meta name="keywords" content="">
-    {{-- ATUALIZAÇÃO AUTOMATICA A CADA 30 SEGUNDOS --}}
-    {{-- <meta http-equiv="refresh" content="30"> --}}
 
-    <!-- Favicons -->
-
-    <!-- Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-
-    <!-- ICONES DA CLASS FA FA -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/js/all.min.js" crossorigin="anonymous"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
-
-    <!-- Vendor CSS Files -->
-    <link href="{{ asset('assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
-    <link href="{{ asset('assets/vendor/aos/aos.css') }}" rel="stylesheet">
-
-    <!-- Main CSS File -->
-    <link href="{{ asset('assets/css/main.css') }}" rel="stylesheet">
-
-
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0-alpha.6/js/bootstrap.min.js"
-        integrity="sha384-vBWWzlZJ8ea9aCX4pEW3rVHjgjt7zpkNpZk+02D9phzyeVkE+jo0ieGizqPLForn" crossorigin="anonymous">
-    </script>   
+    <link href="{{ asset('assets/css/home.css') }}" rel="stylesheet">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/js/all.min.js" crossorigin="anonymous">
+    </script>
 </head>
 
 <body>
-    <header id="header" class="header d-flex align-items-center fixed-top">
-        <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
-            <nav id="navmenu" class="navmenu">
-                <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-            </nav>
-        </div>
-    </header>
-    <main class="main">
-        @php
-            // quantidade de linhas por slide (na sua tela cabem ~13)
-            $porSlide = 13;
+    <div class="tela">
+        <aside class="painel"
+            @if ($depto) style="background-image: url('{{ asset('assets/img/' . $depto->img_url) }}')" @endif>
+            @if ($depto)
+                <h1>{{ $depto->dep_description }}</h1>
+                <p>{{ $depto->dep_texto }}</p>
+            @endif
+        </aside>
 
-            $itens = collect(
-                $mercador_views instanceof \Illuminate\Pagination\AbstractPaginator
-                    ? $mercador_views->items()
-                    : $mercador_views,
-            )
-                ->where('departament_id', $dp_id)
-                ->values();
+        <main class="lista">
+            <div class="linha cabecalho">
+                <span>CÓDIGO</span>
+                <span>DESCRIÇÃO</span>
+                <span class="preco">PREÇO</span>
+            </div>
 
-            $slides = $itens->chunk($porSlide);
-        @endphp
-
-        <div class="table-main">
-            <div id="price-carousel">
-                @forelse ($slides as $i => $slide)
-                    <div class="price-slide {{ $i === 0 ? 'active' : '' }}">
-                        <table class="table">
-                            <thead>
-                                <tr class="table-top">
-                                    <td>CÓDIGO</td>
-                                    <td>DESCRIÇÃO</td>
-                                    <td>PREÇO</td>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($slide as $mercador_view)
-                                    <tr>
-                                        <td>{{ $mercador_view->prod_cod }}</td>
-                                        <td>{{ $mercador_view->prod_description }}</td>
-                                        <td class="table-preco">
-                                            @if ($mercador_view->PrecoOferta > 0)
-                                                <i class="fas fa-arrow-alt-circle-down"></i> R$
-                                                {{ $mercador_view->PrecoOferta }}
-                                            @else
-                                                <i class="px-3"></i> R$ {{ $mercador_view->valor }}
-                                            @endif
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+            <div class="slides" id="price-carousel" style="--por-slide: {{ $porSlide }}"
+                data-segundos="{{ $segundos }}" data-proxima-pagina="{{ $proximaPagina }}">
+                @forelse ($slides as $slide)
+                    <div class="price-slide {{ $loop->first ? 'active' : '' }}">
+                        @foreach ($slide as $item)
+                            <div class="linha item {{ $item->PrecoOferta > 0 ? 'oferta' : '' }}">
+                                <span class="codigo">{{ $item->prod_cod }}</span>
+                                <span class="descricao">{{ $item->prod_description }}</span>
+                                <span class="preco">
+                                    @if ($item->PrecoOferta > 0)
+                                        @if ($item->valor)
+                                            <del>R$ {{ $item->valor }}</del>
+                                        @endif
+                                        <i class="fas fa-arrow-alt-circle-down"></i>
+                                        <strong>R$ {{ $item->PrecoOferta }}</strong>
+                                    @else
+                                        <strong>R$ {{ $item->valor }}</strong>
+                                    @endif
+                                </span>
+                            </div>
+                        @endforeach
                     </div>
                 @empty
                     <div class="price-slide active">
-                        <table class="table">
-                            <tr>
-                                <td>Tabela Vazia</td>
-                            </tr>
-                        </table>
+                        <div class="vazio">Tabela vazia</div>
                     </div>
                 @endforelse
             </div>
-        </div>
 
-        <!-- Hero Section -->
-        <section class="hero section dark-background">
-            @forelse ($configdeptos as  $configdepto)
-                @if ($configdepto->departament_id == $dp_id)
-                    <img src="assets/img/{{ $configdepto->img_url }}" alt="">
-                    <div class="container">
-                        <div class="col-xl-4">
-
-                            <h1 data-aos="fade-up">{{ $configdepto->dep_description }}</h1>
-                            <blockquote data-aos="fade-up" data-aos-delay="100">
-                                <p>{{ $configdepto->dep_texto }}</p>
-                            </blockquote>
-                            <div class="d-flex" data-aos="fade-up" data-aos-delay="200">
-                            </div>
-                        </div>
-                    </div>
-                @endif
-            @empty
-            @endforelse
-        </section>
-        <!-- /Hero Section -->
-
-        <!-- Call To Action Section -->
-        <section id="call-to-action" class="call-to-action section dark-background-login">
-            <img src="assets/img/cta-bg.jpg" alt="">
-            <div class="container">
-                <div class="row justify-content-center" data-aos="zoom-in" data-aos-delay="100">
-                    <div class="col-xl-10">
-                        <div class="text-center">
-                            <h3>Login</h3>
-                            <p>Criação de Setores, atualizações, cadastro de produtos.</p>
-                            <a class="cta-btn" href="{{ asset('/') }}">Entrar</a>
-                        </div>
-                    </div>
+            <footer class="rodape">
+                <span id="relogio"></span>
+                <div class="pontos">
+                    @if ($slides->count() > 1)
+                        @foreach ($slides as $slide)
+                            <span class="ponto {{ $loop->first ? 'active' : '' }}"></span>
+                        @endforeach
+                    @endif
                 </div>
-            </div>
-        </section><!-- /Call To Action Section -->
-
-    </main>
-    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
-            class="bi bi-arrow-up-short"></i></a>
-    <div id="preloader"></div>
-    <script src="{{ asset('assets/vendor/aos/aos.js') }}"></script>
-    <!-- Main JS File -->
-    <script src="{{ asset('assets/js/main.js') }}"></script>
+                <div><a href="{{ asset('/') }}">Entrar</a></div>
+            </footer>
+        </main>
+    </div>
+    <script src="{{ asset('assets/js/scripts.js') }}"></script>
 </body>
 
 </html>

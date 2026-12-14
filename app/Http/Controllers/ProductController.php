@@ -75,7 +75,7 @@ class ProductController extends Controller
             'ids' => 'required|array|min:1',
         ], [
             'ids.required' => 'Selecione pelo menos um produto para deletar.',
-            'ids.min' => 'Selecione pelo menos um produto para deletar.',
+            // 'ids.min' => 'Selecione pelo menos um produto para deletar.',
         ]);
 
         $idsSelecionados = $request->input('ids', []);

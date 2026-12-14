@@ -1,75 +1,5 @@
 @extends('admin.layouts.index')
 @section('content')
-    <style>
-        .dash-card,
-        .prop-card {
-            border: 0;
-            border-radius: 1rem;
-            box-shadow: 0 .5rem 1.5rem rgba(15, 23, 42, .08);
-        }
-
-        .dash-card {
-            transition: transform .2s, box-shadow .2s;
-        }
-
-        .dash-card:hover,
-        .dash-card:focus-within {
-            transform: translateY(-4px);
-            box-shadow: 0 .9rem 2rem rgba(15, 23, 42, .14);
-        }
-
-        .dash-icon,
-        .prop-icon {
-            width: 52px;
-            height: 52px;
-            flex-shrink: 0;
-            display: grid;
-            place-items: center;
-            border-radius: .85rem;
-            font-size: 1.3rem;
-        }
-
-        .dash-icon {
-            color: rgb(var(--cor));
-            background: rgba(var(--cor), .12);
-        }
-
-        .prop-icon {
-            color: #198754;
-            background: rgba(25, 135, 84, .12);
-        }
-
-        .dash-action {
-            color: rgb(var(--cor));
-            font-weight: 500;
-            text-decoration: none;
-        }
-
-        .dash-action:hover {
-            color: rgb(var(--cor));
-        }
-
-        .prop-card .btn {
-            border-radius: .75rem;
-            font-weight: 500;
-        }
-
-        .prop-card table th {
-            font-size: .75rem;
-            text-transform: uppercase;
-            letter-spacing: .04em;
-            color: #64748b;
-            background: #f8fafc;
-            white-space: nowrap;
-        }
-
-        .prop-card table td {
-            padding-top: .85rem;
-            padding-bottom: .85rem;
-            vertical-align: middle;
-        }
-    </style>
-
     <main>
         <div class="container-fluid px-4">
             <div class="mt-4 mb-4">
@@ -238,6 +168,5 @@
                 </div>
             </div>
         </div>
-    </main>
-    <script src="{{ asset('assets/js/scripts.js') }}"></script>
+    </main>    
 @endsection

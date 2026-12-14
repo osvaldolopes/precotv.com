@@ -7,26 +7,27 @@ use App\Models\Mercador_view;
 
 class HomeController extends Controller
 {
+    private const POR_SLIDE = 13; // linhas por tela
+
+    private const SEGUNDOS = 20; // tempo de cada tela
+
     public function home($dp_id)
     {
-        if (!request()->has('page')) {
-            return redirect()->route('home', ['page' => 1]);
-        }
+        // Departamento atual (imagem, título e texto do painel)
+        $depto = Departament::where('departament_id', $dp_id)->firstOrFail();
 
-        // Busca todos os departamentos
-        $configdeptos = Departament::all();
-
-        // Busca o departamento atual
-        $departament = Departament::findOrFail($dp_id);
-
-        // Usa o valor da coluna per_page (ou o nome que você definiu) para paginação
-        $mercador_views = Mercador_view::where('departament_id', $dp_id)
+        // Produtos do departamento, já divididos em telas
+        $slides = Mercador_view::where('departament_id', $dp_id)
             ->orderBy('prod_cod')
-            ->get();
+            ->get()
+            ->chunk(self::POR_SLIDE);
 
         return view('home', [
-            'dp_id' => $dp_id,
-            'configdeptos' => $configdeptos
-        ], compact('mercador_views'));
+            'depto' => $depto,
+            'slides' => $slides,
+            'porSlide' => self::POR_SLIDE,
+            'segundos' => self::SEGUNDOS,
+            'proximaPagina' => null, // sem paginação: o JS recarrega a própria página
+        ]);
     }
 }

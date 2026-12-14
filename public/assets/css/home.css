@@ -1,0 +1,262 @@
+/**
+* Template Name: PREÇO TV - v1.0.0
+* Css Author: PREÇO TV
+* Description: Template CSS for PREÇO TV
+*/
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: 'Montserrat', Arial, sans-serif;
+    color: #f8fafc;
+    background: #0b1120;
+}
+
+.tela {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Painel do departamento */
+.painel {
+    position: relative;
+    width: 30%;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 4vh 2.5vw;
+    background: #7f1d1d center / cover no-repeat;
+}
+
+.painel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(to top, rgba(2, 6, 23, .95) 10%, rgba(2, 6, 23, .25) 70%);
+}
+
+.painel>* {
+    position: relative;
+}
+
+.painel h1 {
+    font-size: 3.2vw;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 2vh;
+}
+
+.painel p {
+    font-size: 1.3vw;
+    line-height: 1.5;
+    color: #cbd5e1;
+    padding-left: 1vw;
+    border-left: .35vw solid #ef4444;
+}
+
+/* Lista de preços */
+.lista {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 3vh 2vw 2vh;
+}
+
+.linha {
+    display: grid;
+    grid-template-columns: 9% 1fr 25%;
+    align-items: center;
+    column-gap: 1vw;
+    padding: 0 1.2vw;
+}
+
+.cabecalho {
+    height: 6vh;
+    font-size: 1.8vh;
+    font-weight: 700;
+    letter-spacing: .2em;
+    color: #94a3b8;
+    border-bottom: 2px solid #ef4444;
+}
+
+.preco {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.slides {
+    flex: 1;
+    min-height: 0;
+    position: relative;
+}
+
+.price-slide {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: grid;
+    /* --por-slide é definido na view */
+    grid-template-rows: repeat(var(--por-slide, 13), 1fr);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .6s, visibility .6s;
+}
+
+.price-slide.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.item {
+    min-height: 0;
+    border-radius: 1vh;
+    font-size: 2.6vh;
+}
+
+.item:nth-child(even) {
+    background: rgba(255, 255, 255, .05);
+}
+
+.codigo {
+    font-size: 2vh;
+    color: #94a3b8;
+}
+
+.descricao {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.preco strong {
+    font-size: 3.4vh;
+    font-weight: 800;
+}
+
+.item.oferta {
+    background: rgba(250, 204, 21, .13);
+}
+
+.item.oferta strong {
+    color: #facc15;
+}
+
+.item.oferta svg,
+.item.oferta i {
+    color: #facc15;
+    margin-right: .5vw;
+}
+
+.preco del {
+    font-size: 1.9vh;
+    color: #94a3b8;
+    margin-right: 1vw;
+}
+
+.vazio {
+    align-self: center;
+    justify-self: center;
+    grid-row: 1 / -1;
+    font-size: 4vh;
+    color: #94a3b8;
+}
+
+/* Rodapé */
+.rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5vh;
+    font-size: 1.8vh;
+    color: #94a3b8;
+}
+
+.pontos {
+    display: flex;
+}
+
+.ponto {
+    width: 1.2vh;
+    height: 1.2vh;
+    margin: 0 .4vh;
+    border-radius: 1vh;
+    background: #334155;
+    transition: width .3s;
+}
+
+.ponto.active {
+    width: 4vh;
+    background: #ef4444;
+}
+
+.rodape a {
+    color: #64748b;
+    text-decoration: none;
+    margin-left: 1.5vw;
+}
+
+/* Celular ou TV em pé */
+@media (orientation: portrait) {
+    .cabecalho {
+        text-align: center;
+        height: 6vh;
+        font-size: 1.3vh;
+        font-weight: 700;
+        letter-spacing: .2em;
+        color: #94a3b8;
+        border-bottom: 2px solid #ef4444;
+    }
+
+    .tela {
+        flex-direction: column;
+    }
+
+    .painel {
+        width: 100%;
+        height: 24vh;
+    }
+
+    .painel h1 {
+        font-size: 6vw;
+        margin-bottom: 1vh;
+    }
+
+    .painel p {
+        font-size: 2.6vw;
+    }
+
+    .item {
+        font-size: 2.6vw;
+    }
+
+    .codigo {
+        font-size: 2.2vw;
+    }
+
+    .preco strong {
+        font-size: 3vw;
+    }
+
+    .preco del {
+        display: none;
+    }
+}
