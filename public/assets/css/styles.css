@@ -13080,3 +13080,74 @@ body {
 .dash-action:hover {
   color: rgb(var(--cor));
 }
+
+/*--------------------------------------------------------------
+# Login Page Form
+--------------------------------------------------------------*/
+.login-card {
+  border-radius: 1.25rem;
+  box-shadow: 0 1.5rem 3rem rgba(15, 23, 42, .12);
+}
+
+.login-logo {
+  width: 56px;
+  height: 56px;
+  border-radius: 1rem;
+  color: #fff;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+}
+
+.login-card .form-control {
+  border-radius: .75rem;
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.login-card .form-control:focus {
+  background: #fff;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 .25rem rgba(99, 102, 241, .15);
+}
+
+.login-card .form-floating>label {
+  color: #64748b;
+}
+
+.login-password {
+  padding-right: 5.5rem !important;
+}
+
+.login-toggle {
+  position: absolute;
+  top: 50%;
+  right: .5rem;
+  transform: translateY(-50%);
+  z-index: 5;
+}
+
+.login-link {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.login-link:hover {
+  text-decoration: underline;
+}
+
+.login-btn {
+  border: 0;
+  border-radius: .75rem;
+  color: #fff;
+  font-weight: 600;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  transition: transform .15s, box-shadow .15s;
+}
+
+.login-btn:hover,
+.login-btn:focus-visible {
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 .75rem 1.5rem rgba(79, 70, 229, .3);
+}
+
