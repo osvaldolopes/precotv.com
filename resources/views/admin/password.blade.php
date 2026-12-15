@@ -21,7 +21,7 @@
                     </div>
 
                     <div class="d-grid">
-                        <a class="btn btn-lg login-btn" href="login">Enviar link</a>
+                        <a class="btn btn-lg login-btn" href="/">Enviar link</a>
                     </div>
 
                     <div class="text-center mt-3">

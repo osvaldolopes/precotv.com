@@ -21,8 +21,7 @@ class DepartamentSeeder extends Seeder
                 'dep_description' => 'Departamentos',  
                 'img_url' => 'departaments.png', 
                 'dep_texto' => 'No browser, você acessa diferentes departamentos alterando parâmetros na URL. 
-                                Exemplo: http://192.168.0.150/38?page=1, onde 38 é o ID da padaria e 1 indica a 
-                                página desejada. ✨',     
+                                Exemplo: http://192.168.0.150/38, onde 38 é o ID da padaria. ✨',     
                 'paginate' => '16',                     
             ]);
         }

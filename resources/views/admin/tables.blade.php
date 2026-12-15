@@ -1,56 +1,5 @@
 @extends('admin.layouts.index')
 @section('content')
-    <style>
-        .prop-card {
-            border: 0;
-            border-radius: 1rem;
-            box-shadow: 0 .5rem 1.5rem rgba(15, 23, 42, .08);
-        }
-
-        .prop-icon {
-            width: 48px;
-            height: 48px;
-            flex-shrink: 0;
-            display: grid;
-            place-items: center;
-            border-radius: .85rem;
-            font-size: 1.25rem;
-            color: #0d6efd;
-            background: rgba(13, 110, 253, .1);
-        }
-
-        .prop-card .btn {
-            border-radius: .75rem;
-            font-weight: 500;
-        }
-
-        .prop-card .form-select {
-            border-radius: .75rem;
-            padding-top: .65rem;
-            padding-bottom: .65rem;
-        }
-
-        .prop-card table th {
-            font-size: .75rem;
-            text-transform: uppercase;
-            letter-spacing: .04em;
-            color: #64748b;
-            background: #f8fafc;
-            white-space: nowrap;
-        }
-
-        .prop-card table td {
-            padding-top: .85rem;
-            padding-bottom: .85rem;
-            vertical-align: middle;
-        }
-
-        .prop-card .form-check-input:checked {
-            background-color: rgb(146, 2, 2);
-            border-color: rgb(146, 2, 2);
-        }
-    </style>
-
     <main>
         <div class="container-fluid px-4">
             {{-- Cabeçalho --}}
@@ -63,7 +12,7 @@
                     </ol>
                 </div>
                 <a class="btn btn-outline-primary rounded-pill px-4" target="_blank" rel="noopener"
-                    href="{{ asset('/1?page=1') }}">
+                    href="{{ asset('/1') }}">
                     <i class="fas fa-tv me-2"></i>Preço TV
                 </a>
             </div>

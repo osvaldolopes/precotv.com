@@ -1,11 +1,11 @@
 /*!
-    * Start Bootstrap - SB Admin v7.0.4 (https://startbootstrap.com/template/sb-admin)
-    * Copyright 2013-2021 Start Bootstrap
-    * Licensed under MIT (https://github.com/StartBootstrap/startbootstrap-sb-admin/blob/master/LICENSE)
-    */
-    // 
+ * Start Bootstrap - SB Admin v7.0.4 (https://startbootstrap.com/template/sb-admin)
+ * Copyright 2013-2021 Start Bootstrap
+ * Licensed under MIT (https://github.com/StartBootstrap/startbootstrap-sb-admin/blob/master/LICENSE)
+ */
+//
 // Scripts
-// 
+//
 
 /**
  * Função para manter a seleção de produtos mesmo após a paginação, ordenação ou busca
@@ -104,29 +104,29 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 });
 
-window.addEventListener('DOMContentLoaded', event => {
-
+window.addEventListener("DOMContentLoaded", (event) => {
     // Toggle the side navigation
-    const sidebarToggle = document.body.querySelector('#sidebarToggle');
+    const sidebarToggle = document.body.querySelector("#sidebarToggle");
     if (sidebarToggle) {
         // Uncomment Below to persist sidebar toggle between refreshes
         // if (localStorage.getItem('sb|sidebar-toggle') === 'true') {
         //     document.body.classList.toggle('sb-sidenav-toggled');
         // }
-        sidebarToggle.addEventListener('click', event => {
+        sidebarToggle.addEventListener("click", (event) => {
             event.preventDefault();
-            document.body.classList.toggle('sb-sidenav-toggled');
-            localStorage.setItem('sb|sidebar-toggle', document.body.classList.contains('sb-sidenav-toggled'));
+            document.body.classList.toggle("sb-sidenav-toggled");
+            localStorage.setItem(
+                "sb|sidebar-toggle",
+                document.body.classList.contains("sb-sidenav-toggled"),
+            );
         });
     }
-
 });
 
-
-(function() {
-    var carrossel = document.getElementById('price-carousel');
-    var slides = document.querySelectorAll('.price-slide');
-    var pontos = document.querySelectorAll('.ponto');
+(function () {
+    var carrossel = document.getElementById("price-carousel");
+    var slides = document.querySelectorAll(".price-slide");
+    var pontos = document.querySelectorAll(".ponto");
 
     // valores enviados pela view através de atributos data-*
     var proximaPagina = carrossel.dataset.proximaPagina || null;
@@ -136,11 +136,11 @@ window.addEventListener('DOMContentLoaded', event => {
     var inicio = Date.now();
 
     function mostrar(n) {
-        slides[atual].classList.remove('active');
-        if (pontos[atual]) pontos[atual].classList.remove('active');
+        slides[atual].classList.remove("active");
+        if (pontos[atual]) pontos[atual].classList.remove("active");
         atual = n;
-        slides[atual].classList.add('active');
-        if (pontos[atual]) pontos[atual].classList.add('active');
+        slides[atual].classList.add("active");
+        if (pontos[atual]) pontos[atual].classList.add("active");
     }
 
     function continuar() {
@@ -156,9 +156,9 @@ window.addEventListener('DOMContentLoaded', event => {
             var destino = proximaPagina || window.location.href;
 
             fetch(destino, {
-                    cache: 'no-store'
-                })
-                .then(function(r) {
+                cache: "no-store",
+            })
+                .then(function (r) {
                     if (!r.ok) throw new Error(r.status);
                     window.location.replace(destino);
                 })
@@ -170,10 +170,10 @@ window.addEventListener('DOMContentLoaded', event => {
     }
 
     function relogio() {
-        document.getElementById('relogio').textContent =
-            new Date().toLocaleString('pt-BR', {
-                dateStyle: 'short',
-                timeStyle: 'short'
+        document.getElementById("relogio").textContent =
+            new Date().toLocaleString("pt-BR", {
+                dateStyle: "short",
+                timeStyle: "short",
             });
     }
 
@@ -185,15 +185,18 @@ window.addEventListener('DOMContentLoaded', event => {
 /*--------------------------------------------------------------
 # Login Page Form
 --------------------------------------------------------------*/
-const toggle = document.getElementById('togglePassword');
+const toggle = document.getElementById("togglePassword");
 
 if (toggle) {
     // aria-controls lista os campos de senha afetados pelo botão
-    const inputs = toggle.getAttribute('aria-controls').split(' ').map((id) => document.getElementById(id));
+    const inputs = toggle
+        .getAttribute("aria-controls")
+        .split(" ")
+        .map((id) => document.getElementById(id));
 
-    toggle.addEventListener('click', function () {
-        const show = inputs[0].type === 'password';
-        inputs.forEach((input) => (input.type = show ? 'text' : 'password'));
-        this.textContent = show ? 'Ocultar' : 'Mostrar';
+    toggle.addEventListener("click", function () {
+        const show = inputs[0].type === "password";
+        inputs.forEach((input) => (input.type = show ? "text" : "password"));
+        this.textContent = show ? "Ocultar" : "Mostrar";
     });
 }
