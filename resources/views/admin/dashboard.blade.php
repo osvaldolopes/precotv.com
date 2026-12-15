@@ -6,7 +6,6 @@
                 <h1 class="h3 fw-bold mb-1">Dashboard</h1>
                 <p class="text-muted mb-0">Visão geral do sistema</p>
             </div>
-
             @php
                 $cards = [
                     [
@@ -43,7 +42,6 @@
                     ],
                 ];
             @endphp
-
             <div class="row g-4 mb-4">
                 @foreach ($cards as $card)
                     <div class="col-xl-3 col-md-6">

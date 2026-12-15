@@ -83,7 +83,7 @@
                                 <div class="collapse" id="pagesCollapseAuth" aria-labelledby="headingOne"
                                     data-bs-parent="#sidenavAccordionPages">
                                     <nav class="sb-sidenav-menu-nested nav">
-                                        <a class="nav-link" href="login">Login</a>
+                                        <a class="nav-link" href="{{ asset('/') }}">Login</a>
                                         <a class="nav-link" href="register">Cadastro Usuario</a>
                                         <a class="nav-link" href="password">Esqueceu Senha</a>
                                     </nav>
