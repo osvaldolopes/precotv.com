@@ -1,0 +1,192 @@
+2026-12-15 18:20:02 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-15 18:20:02 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-15 18:20:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.27s | data=2026-12-15 18:20:02
+2026-12-15 18:22:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-15 18:22:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-15 18:22:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.64s | data=2026-12-15 18:22:01
+2026-12-15 18:24:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-15 18:24:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-15 18:24:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.25s | data=2026-12-15 18:24:01
+2026-12-15 18:30:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-15 18:30:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-15 18:30:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.29s | data=2026-12-15 18:30:01
+2026-12-15 19:00:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-15 19:00:02 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-15 19:00:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.39s | data=2026-12-15 19:00:01
+2026-12-15 19:30:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-15 19:30:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-15 19:30:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.23s | data=2026-12-15 19:30:01
+2026-12-15 20:00:02 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-15 20:00:02 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-15 20:00:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.22s | data=2026-12-15 20:00:02
+2026-12-15 20:30:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-15 20:30:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-15 20:30:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.22s | data=2026-12-15 20:30:01
+2026-12-15 21:00:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-15 21:00:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-15 21:00:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.29s | data=2026-12-15 21:00:01
+2026-12-15 21:30:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-15 21:30:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-15 21:30:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.28s | data=2026-12-15 21:30:01
+2026-12-15 22:00:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-15 22:00:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-15 22:00:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.26s | data=2026-12-15 22:00:01
+2026-12-15 22:30:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-15 22:30:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-15 22:30:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.54s | data=2026-12-15 22:30:01
+2026-12-15 23:00:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-15 23:00:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-15 23:00:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.35s | data=2026-12-15 23:00:01
+2026-12-15 23:30:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-15 23:30:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-15 23:30:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.36s | data=2026-12-15 23:30:01
+2026-12-16 00:00:02 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 00:00:02 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 00:00:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.23s | data=2026-12-16 00:00:02
+2026-12-16 00:30:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 00:30:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 00:30:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.30s | data=2026-12-16 00:30:01
+2026-12-16 01:00:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 01:00:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 01:00:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.27s | data=2026-12-16 01:00:01
+2026-12-16 01:30:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 01:30:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 01:30:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.25s | data=2026-12-16 01:30:01
+2026-12-16 02:00:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 02:00:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 02:00:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.42s | data=2026-12-16 02:00:01
+2026-12-16 02:30:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 02:30:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 02:30:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.28s | data=2026-12-16 02:30:01
+2026-12-16 03:00:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 03:00:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 03:00:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.26s | data=2026-12-16 03:00:01
+2026-12-16 03:30:02 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 03:30:02 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 03:30:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.40s | data=2026-12-16 03:30:02
+2026-12-16 04:00:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 04:00:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 04:00:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.26s | data=2026-12-16 04:00:01
+2026-12-16 04:30:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 04:30:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 04:30:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.21s | data=2026-12-16 04:30:01
+2026-12-16 05:00:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 05:00:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 05:00:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.23s | data=2026-12-16 05:00:01
+2026-12-16 05:30:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 05:30:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 05:30:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.29s | data=2026-12-16 05:30:01
+2026-12-16 06:00:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 06:00:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 06:00:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.44s | data=2026-12-16 06:00:01
+2026-12-16 06:30:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 06:30:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 06:30:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.26s | data=2026-12-16 06:30:01
+2026-12-16 07:00:02 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 07:00:02 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 07:00:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.51s | data=2026-12-16 07:00:02
+2026-12-16 07:30:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 07:30:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 07:30:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.27s | data=2026-12-16 07:30:01
+2026-12-16 08:00:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 08:00:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 08:00:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.23s | data=2026-12-16 08:00:01
+2026-12-16 08:30:02 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 08:30:02 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 08:30:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.24s | data=2026-12-16 08:30:02
+2026-12-16 09:00:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 09:00:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 09:00:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.24s | data=2026-12-16 09:00:01
+2026-12-16 09:45:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 09:45:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 09:45:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.26s | data=2026-12-16 09:45:01
+2026-12-16 09:50:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 09:50:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 09:50:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.31s | data=2026-12-16 09:50:01
+2026-12-16 09:55:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 09:55:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 09:55:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.22s | data=2026-12-16 09:55:01
+2026-12-16 10:00:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 10:00:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 10:00:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.50s | data=2026-12-16 10:00:01
+2026-12-16 10:05:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 10:05:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 10:05:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.23s | data=2026-12-16 10:05:01
+2026-12-16 10:10:02 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 10:10:02 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 10:10:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.26s | data=2026-12-16 10:10:02
+2026-12-16 10:15:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 10:15:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 10:15:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.25s | data=2026-12-16 10:15:01
+2026-12-16 10:20:02 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 10:20:02 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 10:20:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.22s | data=2026-12-16 10:20:02
+2026-12-16 10:25:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 10:25:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 10:25:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.23s | data=2026-12-16 10:25:01
+2026-12-16 10:30:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 10:30:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 10:30:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.46s | data=2026-12-16 10:30:01
+2026-12-16 10:35:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 10:35:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 10:35:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.73s | data=2026-12-16 10:35:01
+2026-12-16 10:40:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 10:40:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 10:40:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.40s | data=2026-12-16 10:40:01
+2026-12-16 10:45:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 10:45:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 10:45:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.26s | data=2026-12-16 10:45:01
+2026-12-16 10:50:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 10:50:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 10:50:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.29s | data=2026-12-16 10:50:01
+2026-12-16 10:55:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 10:55:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 10:55:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.28s | data=2026-12-16 10:55:01
+2026-12-16 11:00:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 11:00:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 11:00:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.29s | data=2026-12-16 11:00:01
+2026-12-16 11:05:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 11:05:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 11:05:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.32s | data=2026-12-16 11:05:01
+2026-12-16 11:10:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 11:10:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 11:10:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.26s | data=2026-12-16 11:10:01
+2026-12-16 11:15:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 11:15:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 11:15:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.24s | data=2026-12-16 11:15:01
+2026-12-16 11:20:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 11:20:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 11:20:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.25s | data=2026-12-16 11:20:01
+2026-12-16 11:25:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 11:25:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 11:25:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.20s | data=2026-12-16 11:25:01
+2026-12-16 11:30:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 11:30:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 11:30:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.25s | data=2026-12-16 11:30:01
+2026-12-16 11:35:02 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 11:35:02 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 11:35:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.55s | data=2026-12-16 11:35:02
+2026-12-16 11:40:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 11:40:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 11:40:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.22s | data=2026-12-16 11:40:01
+2026-12-16 11:45:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 11:45:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 11:45:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.20s | data=2026-12-16 11:45:01
+2026-12-16 11:50:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 11:50:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 11:50:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.22s | data=2026-12-16 11:50:01
+2026-12-16 11:55:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 11:55:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 11:55:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.45s | data=2026-12-16 11:55:01
+2026-12-16 12:00:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 12:00:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 12:00:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.28s | data=2026-12-16 12:00:01
+2026-12-16 12:05:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 12:05:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 12:05:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.26s | data=2026-12-16 12:05:01
+2026-12-16 12:10:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 12:10:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 12:10:02 | INFO     | Importação concluída | inseridos=1368 | duração=0.28s | data=2026-12-16 12:10:01
+2026-12-16 12:15:01 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-16 12:15:01 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-16 12:15:01 | INFO     | Importação concluída | inseridos=1368 | duração=0.31s | data=2026-12-16 12:15:01

@@ -13,7 +13,7 @@
                     </ol>
                 </div>
                 <a class="btn btn-outline-primary rounded-pill px-4" target="_blank" rel="noopener"
-                    href="{{ asset('/1?page=1') }}">
+                    href="{{ asset('/1') }}">
                     <i class="fas fa-tv me-2"></i>Preço TV
                 </a>
             </div>
