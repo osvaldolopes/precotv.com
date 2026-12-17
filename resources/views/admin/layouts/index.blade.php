@@ -40,46 +40,60 @@
         </ul>
         <!-- Login -->
     </nav>
-
+    @php
+        $dash = request()->is('dashboard*');
+        $tab = request()->is('tables*');
+        $pubCreate = request()->is('publicity/create*');
+        $pubList = request()->is('publicity') || request()->is('publicity/*') && !$pubCreate;
+        $pub = $pubCreate || $pubList;
+        $dep = request()->is('department*');
+        $usr = request()->is('users*');
+        $cad = $tab || $pub || $dep || $usr;
+        $about = request()->is('abount*');
+    @endphp
     <div id="layoutSidenav">
         <div id="layoutSidenav_nav">
             <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
                 <div class="sb-sidenav-menu">
                     <div class="nav">
                         <div class="sb-sidenav-menu-heading">Core</div>
-                        <a class="nav-link" href="dashboard">
+                        <a class="nav-link {{ $dash ? 'active' : '' }}" href="dashboard">
                             <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
                             Dashboard
                         </a>
 
                         <div class="sb-sidenav-menu-heading">Interface</div>
-                        <a class="nav-link" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts"
-                            aria-expanded="" aria-controls="collapseLayouts">
+                        <a class="nav-link {{ $cad ? '' : 'collapsed' }}" href="#" data-bs-toggle="collapse"
+                            data-bs-target="#collapseLayouts" aria-expanded="{{ $cad ? 'true' : 'false' }}"
+                            aria-controls="collapseLayouts">
                             <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
                             Cadastros
                             <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                         </a>
-                        <div class="collapse" id="collapseLayouts" data-bs-parent="#sidenavAccordion">
+                        <div class="collapse {{ $cad ? 'show' : '' }}" id="collapseLayouts"
+                            data-bs-parent="#sidenavAccordion">
                             <nav class="sb-sidenav-menu-nested nav accordion" id="sidenavAccordionCadastros">
-                                <a class="nav-link" href="tables">Produtos</a>
+                                <a class="nav-link {{ $tab ? 'active' : '' }}" href="tables">Produtos</a>
 
                                 <!-- Propaganda: submenu oculto com Cadastro e Lista -->
-                                <a class="nav-link" href="#" data-bs-toggle="collapse"
-                                    data-bs-target="#collapsePropaganda" aria-expanded=""
+                                <a class="nav-link {{ $pub ? '' : 'collapsed' }}" href="#" data-bs-toggle="collapse"
+                                    data-bs-target="#collapsePropaganda" aria-expanded="{{ $pub ? 'true' : 'false' }}"
                                     aria-controls="collapsePropaganda">
                                     Propaganda
                                     <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                                 </a>
-                                <div class="collapse" id="collapsePropaganda"
+                                <div class="collapse {{ $pub ? 'show' : '' }}" id="collapsePropaganda"
                                     data-bs-parent="#sidenavAccordionCadastros">
                                     <nav class="sb-sidenav-menu-nested nav">
-                                        <a class="nav-link" href="publicity">Cadastro</a>
-                                        <a class="nav-link" href="publicity/create">Lista</a>
+                                        <a class="nav-link {{ $pubCreate ? 'active' : '' }}"
+                                            href="publicity">Cadastro</a>
+                                        <a class="nav-link {{ $pubList ? 'active' : '' }}"
+                                            href="publicity/create">Lista</a>
                                     </nav>
                                 </div>
 
-                                <a class="nav-link" href="department">Departamentos</a>
-                                <a class="nav-link" href="users">Usuarios</a>
+                                <a class="nav-link {{ $dep ? 'active' : '' }}" href="department">Departamentos</a>
+                                <a class="nav-link {{ $usr ? 'active' : '' }}" href="users">Usuarios</a>
                             </nav>
                         </div>
 
@@ -108,7 +122,7 @@
                         </div>
 
                         <div class="sb-sidenav-menu-heading">Addons</div>
-                        <a class="nav-link" href="abount">
+                        <a class="nav-link {{ $about ? 'active' : '' }}" href="abount">
                             <div class="sb-nav-link-icon"><i class="fas fa-chart-area"></i></div>
                             Sobre
                         </a>
