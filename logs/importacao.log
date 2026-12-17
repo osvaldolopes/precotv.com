@@ -10,3 +10,6 @@
 2026-12-16 11:01:34 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
 2026-12-16 11:01:34 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
 2026-12-16 11:01:35 | INFO     | Importação concluída | inseridos=1368 | duração=0.53s | data=2026-12-16 11:01:34
+2026-12-17 11:00:38 | INFO     | Iniciando importação | arquivo=/mnt/loja01/itensmgv.txt | tabela=mercador_parcials
+2026-12-17 11:00:38 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-17 11:00:38 | INFO     | Importação concluída | inseridos=1368 | duração=0.30s | data=2026-12-17 11:00:38

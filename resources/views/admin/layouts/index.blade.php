@@ -60,7 +60,31 @@
                             data-bs-parent="#sidenavAccordion">
                             <nav class="sb-sidenav-menu-nested nav">
                                 <a class="nav-link" href="tables">Produtos</a>
-                                <a class="nav-link" href="publicity">Propaganda</a>
+                                <a class="nav-link" href="publicity">
+
+                    
+                            <nav class="sb-sidenav-menu-nested nav accordion" id="sidenavAccordionPages">
+                                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
+                                    data-bs-target="#pagesCollapseAuth" aria-expanded="false"
+                                    aria-controls="pagesCollapseAuth">
+                                    Autentificação
+                                    <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
+                                </a>
+                                <div class="collapse" id="pagesCollapseAuth" aria-labelledby="headingOne"
+                                    data-bs-parent="#sidenavAccordionPages">
+                                    <nav class="sb-sidenav-menu-nested nav">
+                                        <a class="nav-link" href="{{ asset('/') }}">Login</a>
+                                        <a class="nav-link" href="register">Cadastro Usuario</a>
+                                        <a class="nav-link" href="password">Esqueceu Senha</a>
+                                    </nav>
+                                </div>
+                            </nav>
+                            </a>
+                       
+
+
+
+
                                 <a class="nav-link" href="department">Departamentos</a>
                                 <a class="nav-link" href="users">Usuarios</a>                               
                             </nav>
