@@ -10,6 +10,7 @@
     <title>Dashboard - </title>
     <link href="https://cdn.jsdelivr.net/npm/simple-datatables@latest/dist/style.css" rel="stylesheet" />
     <link href="{{ asset('./assets/css/styles.css') }}" rel="stylesheet" />
+    <link href="{{ asset('./assets/css/sidebar.css') }}" rel="stylesheet" />
 
     <!-- ICONES DA CLASS FA FA -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/js/all.min.js" crossorigin="anonymous"></script>
@@ -39,6 +40,7 @@
         </ul>
         <!-- Login -->
     </nav>
+
     <div id="layoutSidenav">
         <div id="layoutSidenav_nav">
             <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
@@ -49,54 +51,45 @@
                             <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
                             Dashboard
                         </a>
+
                         <div class="sb-sidenav-menu-heading">Interface</div>
-                        <a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
-                            data-bs-target="#collapseLayouts" aria-expanded="false" aria-controls="collapseLayouts">
+                        <a class="nav-link" href="#" data-bs-toggle="collapse" data-bs-target="#collapseLayouts"
+                            aria-expanded="" aria-controls="collapseLayouts">
                             <div class="sb-nav-link-icon"><i class="fas fa-columns"></i></div>
                             Cadastros
                             <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                         </a>
-                        <div class="collapse" id="collapseLayouts" aria-labelledby="headingOne"
-                            data-bs-parent="#sidenavAccordion">
-                            <nav class="sb-sidenav-menu-nested nav">
+                        <div class="collapse" id="collapseLayouts" data-bs-parent="#sidenavAccordion">
+                            <nav class="sb-sidenav-menu-nested nav accordion" id="sidenavAccordionCadastros">
                                 <a class="nav-link" href="tables">Produtos</a>
-                                <a class="nav-link" href="publicity">
 
-                    
-                            <nav class="sb-sidenav-menu-nested nav accordion" id="sidenavAccordionPages">
-                                <a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
-                                    data-bs-target="#pagesCollapseAuth" aria-expanded="false"
-                                    aria-controls="pagesCollapseAuth">
-                                    Autentificação
+                                <!-- Propaganda: submenu oculto com Cadastro e Lista -->
+                                <a class="nav-link" href="#" data-bs-toggle="collapse"
+                                    data-bs-target="#collapsePropaganda" aria-expanded=""
+                                    aria-controls="collapsePropaganda">
+                                    Propaganda
                                     <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                                 </a>
-                                <div class="collapse" id="pagesCollapseAuth" aria-labelledby="headingOne"
-                                    data-bs-parent="#sidenavAccordionPages">
+                                <div class="collapse" id="collapsePropaganda"
+                                    data-bs-parent="#sidenavAccordionCadastros">
                                     <nav class="sb-sidenav-menu-nested nav">
-                                        <a class="nav-link" href="{{ asset('/') }}">Login</a>
-                                        <a class="nav-link" href="register">Cadastro Usuario</a>
-                                        <a class="nav-link" href="password">Esqueceu Senha</a>
+                                        <a class="nav-link" href="publicity">Cadastro</a>
+                                        <a class="nav-link" href="publicity/create">Lista</a>
                                     </nav>
                                 </div>
-                            </nav>
-                            </a>
-                       
-
-
-
 
                                 <a class="nav-link" href="department">Departamentos</a>
-                                <a class="nav-link" href="users">Usuarios</a>                               
+                                <a class="nav-link" href="users">Usuarios</a>
                             </nav>
                         </div>
+
                         <a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
                             data-bs-target="#collapsePages" aria-expanded="false" aria-controls="collapsePages">
                             <div class="sb-nav-link-icon"><i class="fas fa-book-open"></i></div>
                             Paginas
                             <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                         </a>
-                        <div class="collapse" id="collapsePages" aria-labelledby="headingTwo"
-                            data-bs-parent="#sidenavAccordion">
+                        <div class="collapse" id="collapsePages" data-bs-parent="#sidenavAccordion">
                             <nav class="sb-sidenav-menu-nested nav accordion" id="sidenavAccordionPages">
                                 <a class="nav-link collapsed" href="#" data-bs-toggle="collapse"
                                     data-bs-target="#pagesCollapseAuth" aria-expanded="false"
@@ -104,8 +97,7 @@
                                     Autentificação
                                     <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                                 </a>
-                                <div class="collapse" id="pagesCollapseAuth" aria-labelledby="headingOne"
-                                    data-bs-parent="#sidenavAccordionPages">
+                                <div class="collapse" id="pagesCollapseAuth" data-bs-parent="#sidenavAccordionPages">
                                     <nav class="sb-sidenav-menu-nested nav">
                                         <a class="nav-link" href="{{ asset('/') }}">Login</a>
                                         <a class="nav-link" href="register">Cadastro Usuario</a>
@@ -114,6 +106,7 @@
                                 </div>
                             </nav>
                         </div>
+
                         <div class="sb-sidenav-menu-heading">Addons</div>
                         <a class="nav-link" href="abount">
                             <div class="sb-nav-link-icon"><i class="fas fa-chart-area"></i></div>
@@ -122,8 +115,11 @@
                     </div>
                 </div>
                 <div class="sb-sidenav-footer">
-                    <div class="small">Logado em:</div>
-                    Fulano da Silva
+                    <div class="sb-avatar">FS</div>
+                    <div class="sb-user">
+                        <div class="small">Logado como</div>
+                        <strong>Fulano da Silva</strong>
+                    </div>
                 </div>
             </nav>
         </div>
