@@ -46,7 +46,7 @@
         $pubCreate = request()->is('publicity/create*');
         $pubList = request()->is('publicity') || request()->is('publicity/*') && !$pubCreate;
         $pub = $pubCreate || $pubList;
-        $dep = request()->is('department*');
+        $dep = request()->is('departament*');
         $usr = request()->is('users*');
         $cad = $tab || $pub || $dep || $usr;
         $about = request()->is('abount*');
@@ -85,14 +85,14 @@
                                 <div class="collapse {{ $pub ? 'show' : '' }}" id="collapsePropaganda"
                                     data-bs-parent="#sidenavAccordionCadastros">
                                     <nav class="sb-sidenav-menu-nested nav">
-                                        <a class="nav-link {{ $pubCreate ? 'active' : '' }}"
-                                            href="publicity">Cadastro</a>
                                         <a class="nav-link {{ $pubList ? 'active' : '' }}"
+                                            href="publicity">Cadastro</a>
+                                        <a class="nav-link {{ $pubCreate ? 'active' : '' }}"
                                             href="publicity/create">Lista</a>
                                     </nav>
                                 </div>
 
-                                <a class="nav-link {{ $dep ? 'active' : '' }}" href="department">Departamentos</a>
+                                <a class="nav-link {{ $dep ? 'active' : '' }}" href="departament">Departamentos</a>
                                 <a class="nav-link {{ $usr ? 'active' : '' }}" href="users">Usuarios</a>
                             </nav>
                         </div>

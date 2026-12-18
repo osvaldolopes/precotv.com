@@ -7,5 +7,8 @@ use App\Models\Departament;
 
 class DepartamentController extends Controller
 {
-    //
+    public function departament()
+    {
+        return view('admin.departament');
+    }
 }

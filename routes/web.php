@@ -44,9 +44,13 @@ Route::delete('/tables/delete-selected', [ProductController::class, 'deleteSelec
 //PUBLICITY
 Route::get('/publicity', [PublicityController::class, 'publicity'])->name('publicity');
 
+//PUBLICITY
+Route::get('/publicity', [PublicityController::class, 'publicity'])->name('publicity');
 
-//MENSAGENS
-Route::get('/message', [MessageController::class, 'message'])->name('message');
+//DEPARTAMENT
+Route::get('/departament', [DepartamentController::class, 'departament'])->name('departament');
+Route::post('/departament/create', [DepartamentController::class, 'create'])->name('departament.create');
+
 
 //LOGS DO SISTEMA
 Route::get('/log', [MessageController::class, 'log'])->name('log');
