@@ -181,22 +181,3 @@ window.addEventListener("DOMContentLoaded", (event) => {
     setInterval(relogio, 1000);
     setTimeout(avancar, tempo);
 })();
-
-/*--------------------------------------------------------------
-# Login Page Form
---------------------------------------------------------------*/
-const toggle = document.getElementById("togglePassword");
-
-if (toggle) {
-    // aria-controls lista os campos de senha afetados pelo botão
-    const inputs = toggle
-        .getAttribute("aria-controls")
-        .split(" ")
-        .map((id) => document.getElementById(id));
-
-    toggle.addEventListener("click", function () {
-        const show = inputs[0].type === "password";
-        inputs.forEach((input) => (input.type = show ? "text" : "password"));
-        this.textContent = show ? "Ocultar" : "Mostrar";
-    });
-}

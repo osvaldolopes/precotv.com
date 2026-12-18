@@ -50,6 +50,7 @@ Route::get('/publicity', [PublicityController::class, 'publicity'])->name('publi
 //DEPARTAMENT
 Route::get('/departament', [DepartamentController::class, 'departament'])->name('departament');
 Route::post('/departament/create', [DepartamentController::class, 'create'])->name('departament.create');
+Route::delete('/departament/{departamentId}', [DepartamentController::class, 'destroy'])->name('departament.destroy');
 
 
 //LOGS DO SISTEMA

@@ -7,9 +7,9 @@
                 <div>
                     <h1 class="h3 fw-bold mb-1">Cadastro de Propaganda</h1>
                     <ol class="breadcrumb mb-0 small">
-                        <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
-                        <li class="breadcrumb-item"><a href="{{ route('tables') }}">Produtos</a></li>
+                        <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>                        
                         <li class="breadcrumb-item active" aria-current="page">Propaganda</li>
+                        <li class="breadcrumb-item active" aria-current="page">Cadastro</li>
                     </ol>
                 </div>
                 <a class="btn btn-outline-primary rounded-pill px-4" target="_blank" rel="noopener"

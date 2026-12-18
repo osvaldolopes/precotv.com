@@ -5,11 +5,11 @@
             {{-- Cabeçalho --}}
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4 mb-4">
                 <div>
-                    <h1 class="h3 fw-bold mb-1">Atualizar Produto</h1>
+                    <h1 class="h3 fw-bold mb-1">Cadastrar Departamento</h1>
                     <ol class="breadcrumb mb-0 small">
                         <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Dashboard</a></li>
                         <li class="breadcrumb-item"><a href="{{ route('tables') }}">Produtos</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Atualizar</li>
+                        <li class="breadcrumb-item active" aria-current="page">Departamentos</li>
                     </ol>
                 </div>
                 <a class="btn btn-outline-primary rounded-pill px-4" target="_blank" rel="noopener"
@@ -18,6 +18,13 @@
                 </a>
             </div>
 
+            @if (session('success'))
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ session('success') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                </div>
+            @endif
+
             <div class="row justify-content-center">
                 <div class="col-xl-8 col-lg-10">
                     <div class="card prop-card mb-4">
@@ -25,75 +32,92 @@
                             <div class="d-flex align-items-center gap-3 mb-4">
                                 <div class="prop-icon"><i class="fas fa-box-open"></i></div>
                                 <div>
-                                    <h2 class="h5 fw-semibold mb-1">Dados do produto</h2>
+                                    <h2 class="h5 fw-semibold mb-1">Dados do departamento</h2>
                                     <p class="text-muted small mb-0">
-                                        A descrição alterada aqui não é modificada na importação.
+                                        Alteração e atualização de departamentos e lista de departamentos cadastrados no
+                                        sistema.
                                     </p>
                                 </div>
                             </div>
 
-                            <form method="GET" action="{{ route('update') }}">
+                            {{-- POST + multipart/form-data é obrigatório para enviar arquivos --}}
+                            <form method="POST" action="{{ route('departament.create') }}" enctype="multipart/form-data">
+                                @csrf
+
                                 <div class="row g-3 mb-4">
+                                    {{-- Código do departamento --}}
                                     <div class="col-md-6">
-                                        <label for="name" class="form-label fw-medium">Código do produto</label>
+                                        <label for="departament_id" class="form-label fw-medium">Código do
+                                            departamento</label>
                                         <div class="input-group has-validation">
                                             <span class="input-group-text"><i class="fas fa-barcode"></i></span>
-                                            <input type="number" id="name" name="name"
-                                                class="form-control @error('name') is-invalid @enderror"
-                                                value="{{ old('name') }}" placeholder="Ex.: 1234">
-                                            @error('name')
+                                            <input type="number" id="departament_id" name="departament_id"
+                                                class="form-control @error('departament_id') is-invalid @enderror"
+                                                value="{{ old('departament_id') }}" placeholder="Ex.: 38" min="1"
+                                                step="1" required>
+                                            @error('departament_id')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
                                     </div>
 
+                                    {{-- Quantidade de linhas (itens por página no carrossel) --}}
                                     <div class="col-md-6">
-                                        <label for="departamento" class="form-label fw-medium">Departamento</label>
+                                        <label for="paginate" class="form-label fw-medium">Quantidade de linhas</label>
                                         <div class="input-group has-validation">
-                                            <span class="input-group-text"><i class="fas fa-store"></i></span>
-                                            <input type="number" id="departamento" name="departamento"
-                                                class="form-control @error('departamento') is-invalid @enderror"
-                                                value="{{ old('departamento') }}" placeholder="Ex.: 1">
-                                            @error('departamento')
+                                            <span class="input-group-text"><i class="fas fa-list-ol"></i></span>
+                                            <input type="number" id="paginate" name="paginate"
+                                                class="form-control @error('paginate') is-invalid @enderror"
+                                                value="{{ old('paginate') }}" placeholder="Ex.: 15" min="1"
+                                                max="100" step="1" required>
+                                            @error('paginate')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
                                     </div>
 
+                                    {{-- Descrição --}}
                                     <div class="col-12">
-                                        <label for="email" class="form-label fw-medium">Descrição</label>
+                                        <label for="dep_description" class="form-label fw-medium">Descrição</label>
                                         <div class="input-group has-validation">
                                             <span class="input-group-text"><i class="fas fa-align-left"></i></span>
-                                            <input type="text" id="email" name="email"
-                                                class="form-control @error('email') is-invalid @enderror"
-                                                value="{{ old('email') }}" placeholder="Entre com uma descrição">
-                                            @error('email')
+                                            <input type="text" id="dep_description" name="dep_description"
+                                                class="form-control @error('dep_description') is-invalid @enderror"
+                                                value="{{ old('dep_description') }}" placeholder="Entre com uma descrição"
+                                                maxlength="255">
+                                            @error('dep_description')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
                                     </div>
 
+                                    {{-- Imagem (upload) --}}
                                     <div class="col-md-6">
-                                        <label for="last_name" class="form-label fw-medium">Preço</label>
+                                        <label for="img_url" class="form-label fw-medium">Imagem</label>
                                         <div class="input-group has-validation">
-                                            <span class="input-group-text">R$</span>
-                                            <input type="text" inputmode="decimal" id="last_name" name="last_name"
-                                                class="form-control @error('last_name') is-invalid @enderror"
-                                                value="{{ old('last_name') }}" placeholder="0,00">
-                                            @error('last_name')
+                                            <span class="input-group-text"><i class="fas fa-image"></i></span>
+                                            <input type="file" id="img_url" name="img_url"
+                                                class="form-control @error('img_url') is-invalid @enderror"
+                                                accept="image/png,image/jpeg,image/webp,image/gif">
+                                            @error('img_url')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
+                                        <div class="form-text">JPG, PNG, WEBP ou GIF. Máx. 25 MB.</div>
+                                        <img id="img_preview" src="" alt="Pré-visualização da imagem"
+                                            class="img-thumbnail mt-2 d-none" style="max-height: 140px;">
                                     </div>
 
+                                    {{-- Texto do departamento (nome exibido na Preço TV) --}}
                                     <div class="col-md-6">
-                                        <label for="oferta" class="form-label fw-medium">Oferta</label>
+                                        <label for="dep_texto" class="form-label fw-medium">Departamento texto</label>
                                         <div class="input-group has-validation">
                                             <span class="input-group-text"><i class="fas fa-tag"></i></span>
-                                            <input type="text" id="oferta" name="oferta"
-                                                class="form-control @error('oferta') is-invalid @enderror"
-                                                value="{{ old('oferta') }}" placeholder="Informe a oferta">
-                                            @error('oferta')
+                                            <input type="text" id="dep_texto" name="dep_texto"
+                                                class="form-control @error('dep_texto') is-invalid @enderror"
+                                                value="{{ old('dep_texto') }}" placeholder="Ex.: Hortifruti"
+                                                maxlength="100">
+                                            @error('dep_texto')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
@@ -101,9 +125,9 @@
                                 </div>
 
                                 <div class="d-flex justify-content-end gap-2 pt-3 border-top">
-                                    <button type="reset" class="btn btn-light">Limpar</button>
+                                    <button type="reset" class="btn btn-light" id="btn_limpar">Limpar</button>
                                     <button type="submit" class="btn btn-primary">
-                                        <i class="fas fa-check me-2"></i>Atualizar
+                                        <i class="fas fa-check me-2"></i>Cadastrar
                                     </button>
                                 </div>
                             </form>
@@ -111,6 +135,82 @@
                     </div>
                 </div>
             </div>
+
+            {{-- Lista de departamentos cadastrados --}}
+            <div class="row justify-content-center">
+                <div class="col-xl-8 col-lg-10">
+                    <div class="card prop-card mb-4">
+                        <div class="card-body p-4">
+                            <h2 class="h5 fw-semibold mb-3">Departamentos cadastrados</h2>
+
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Código</th>
+                                            <th>Descrição</th>
+                                            <th>Departamento texto</th>
+                                            <th class="text-center">Linhas</th>
+                                            <th class="text-end">Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @forelse ($departaments as $departament)
+                                            <tr>
+                                                <td>{{ $departament->departament_id }}</td>
+                                                <td>{{ $departament->dep_description }}</td>
+                                                <td>{{ $departament->dep_texto }}</td>
+                                                <td class="text-center">{{ $departament->paginate }}</td>
+                                                <td class="text-end">
+                                                    <form method="POST"
+                                                        action="{{ route('departament.destroy', $departament->departament_id) }}"
+                                                        class="d-inline"
+                                                        onsubmit="return confirm('Deseja realmente excluir o departamento {{ $departament->departament_id }}?')">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                            title="Excluir">
+                                                            <i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        @empty
+                                            <tr>
+                                                <td colspan="5" class="text-center text-muted py-4">
+                                                    Nenhum departamento cadastrado.
+                                                </td>
+                                            </tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </main>
+    <script>
+        (function() {
+            const input = document.getElementById('img_url');
+            const preview = document.getElementById('img_preview');
+            const reset = document.getElementById('btn_limpar');
+
+            input.addEventListener('change', function() {
+                const file = this.files && this.files[0];
+                if (!file) {
+                    preview.classList.add('d-none');
+                    return;
+                }
+                preview.src = URL.createObjectURL(file);
+                preview.classList.remove('d-none');
+            });
+
+            reset.addEventListener('click', function() {
+                preview.classList.add('d-none');
+                preview.removeAttribute('src');
+            });
+        })();
+    </script>
 @endsection
