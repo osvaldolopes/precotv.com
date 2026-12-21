@@ -42,10 +42,24 @@ Route::get('/tables', [MercadorViewController::class, 'tables'])->name('tables')
 Route::delete('/tables/delete-selected', [ProductController::class, 'deleteSelected'])->name('tables.deleteSelected');
 
 //PUBLICITY
+// Cadastro
 Route::get('/publicity', [PublicityController::class, 'publicity'])->name('publicity');
-
-//PUBLICITY
-Route::get('/publicity', [PublicityController::class, 'publicity'])->name('publicity');
+Route::post('/publicity/create', [PublicityController::class, 'create'])->name('publicity.create');
+// Lista e exclusão
+Route::get('/publicity/list', [PublicityController::class, 'list'])->name('publicity.list');
+Route::delete('/publicity/{pub_id}', [PublicityController::class, 'destroy'])
+    ->where('pub_id', '[0-9]+')
+    ->name('publicity.destroy');
+// Exibição nos monitores (carrossel por departamento, JSON de atualização e vídeo avulso)
+Route::get('/publicity/video/{pub_id}', [PublicityController::class, 'video'])
+    ->where('pub_id', '[0-9]+')
+    ->name('publicity.video');
+Route::get('/publicity/{dp_id}', [PublicityController::class, 'show'])
+    ->where('dp_id', '[0-9]+')
+    ->name('publicity.show');
+Route::get('/publicity/{dp_id}/itens', [PublicityController::class, 'itens'])
+    ->where('dp_id', '[0-9]+')
+    ->name('publicity.itens');
 
 //DEPARTAMENT
 Route::get('/departament', [DepartamentController::class, 'departament'])->name('departament');

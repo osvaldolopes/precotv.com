@@ -46,7 +46,7 @@
 
                                 <div class="row g-3 mb-4">
                                     {{-- Código do departamento --}}
-                                    <div class="col-md-6">
+                                    <div class="col-md-4">
                                         <label for="departament_id" class="form-label fw-medium">Código do
                                             departamento</label>
                                         <div class="input-group has-validation">
@@ -62,7 +62,7 @@
                                     </div>
 
                                     {{-- Quantidade de linhas (itens por página no carrossel) --}}
-                                    <div class="col-md-6">
+                                    <div class="col-md-4">
                                         <label for="paginate" class="form-label fw-medium">Quantidade de linhas</label>
                                         <div class="input-group has-validation">
                                             <span class="input-group-text"><i class="fas fa-list-ol"></i></span>
@@ -76,6 +76,21 @@
                                         </div>
                                     </div>
 
+                                    {{-- Segundos (tempo de exibição do departamento) --}}
+                                    <div class="col-md-4">
+                                        <label for="segundos" class="form-label fw-medium">Segundos</label>
+                                        <div class="input-group has-validation">
+                                            <span class="input-group-text"><i class="fas fa-clock"></i></span>
+                                            <input type="number" id="segundos" name="segundos"
+                                                class="form-control @error('segundos') is-invalid @enderror"
+                                                value="{{ old('segundos') }}" placeholder="Ex.: 10" min="1"
+                                                max="600" step="1" required>
+                                            @error('segundos')
+                                                <div class="invalid-feedback">{{ $message }}</div>
+                                            @enderror
+                                        </div>
+                                    </div>
+
                                     {{-- Descrição --}}
                                     <div class="col-12">
                                         <label for="dep_description" class="form-label fw-medium">Descrição</label>
@@ -84,7 +99,7 @@
                                             <input type="text" id="dep_description" name="dep_description"
                                                 class="form-control @error('dep_description') is-invalid @enderror"
                                                 value="{{ old('dep_description') }}" placeholder="Entre com uma descrição"
-                                                maxlength="255">
+                                                maxlength="120" required>
                                             @error('dep_description')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
@@ -115,8 +130,8 @@
                                             <span class="input-group-text"><i class="fas fa-tag"></i></span>
                                             <input type="text" id="dep_texto" name="dep_texto"
                                                 class="form-control @error('dep_texto') is-invalid @enderror"
-                                                value="{{ old('dep_texto') }}" placeholder="Ex.: Hortifruti"
-                                                maxlength="100">
+                                                value="{{ old('dep_texto') }}"
+                                                placeholder="Ex.: Frase sobre o departamento" maxlength="255">
                                             @error('dep_texto')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
@@ -141,27 +156,39 @@
                 <div class="col-xl-8 col-lg-10">
                     <div class="card prop-card mb-4">
                         <div class="card-body p-4">
-                            <h2 class="h5 fw-semibold mb-3">Departamentos cadastrados</h2>
-
+                            <div class="d-flex align-items-center gap-3 mb-4">
+                                <div class="prop-icon"><i class="fas fa-box-open"></i></div>
+                                <div>
+                                    <h2 class="h5 fw-semibold mb-1">Departamentos cadastrados</h2>
+                                    <p class="text-muted small mb-0">
+                                        Deleta departamentos cadastrados no sistema. Ao deletar um departamento, todas as
+                                        propagandas e produtos vinculados a eles também serão deletadas.
+                                    </p>
+                                </div>
+                            </div>
                             <div class="table-responsive">
-                                <table class="table table-hover align-middle mb-0">
+                                <table class="table table-hover align-middle mb-0 tabela-departamentos">
                                     <thead>
                                         <tr>
                                             <th>Código</th>
                                             <th>Descrição</th>
                                             <th>Departamento texto</th>
                                             <th class="text-center">Linhas</th>
+                                            <th class="text-center">Segundos</th>
                                             <th class="text-end">Ações</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         @forelse ($departaments as $departament)
                                             <tr>
-                                                <td>{{ $departament->departament_id }}</td>
-                                                <td>{{ $departament->dep_description }}</td>
-                                                <td>{{ $departament->dep_texto }}</td>
-                                                <td class="text-center">{{ $departament->paginate }}</td>
-                                                <td class="text-end">
+                                                <td data-label="Código">{{ $departament->departament_id }}</td>
+                                                <td data-label="Descrição">{{ $departament->dep_description }}</td>
+                                                <td data-label="Departamento texto">{{ $departament->dep_texto }}</td>
+                                                <td class="text-center" data-label="Linhas">{{ $departament->paginate }}
+                                                </td>
+                                                <td class="text-center" data-label="Segundos">
+                                                    {{ $departament->segundos }}</td>
+                                                <td class="text-end acoes" data-label="Ações">
                                                     <form method="POST"
                                                         action="{{ route('departament.destroy', $departament->departament_id) }}"
                                                         class="d-inline"
@@ -177,7 +204,7 @@
                                             </tr>
                                         @empty
                                             <tr>
-                                                <td colspan="5" class="text-center text-muted py-4">
+                                                <td colspan="6" class="text-center text-muted py-4">
                                                     Nenhum departamento cadastrado.
                                                 </td>
                                             </tr>
@@ -191,6 +218,7 @@
             </div>
         </div>
     </main>
+
     <script>
         (function() {
             const input = document.getElementById('img_url');

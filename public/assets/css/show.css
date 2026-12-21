@@ -1,0 +1,81 @@
+/* Página de exibição das propagandas (publicity-show.blade.php) */
+
+html,
+body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+}
+
+/* Mídia do carrossel: ocupa a tela inteira */
+#stage video,
+#stage img,
+#stage iframe {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    border: 0;
+    object-fit: contain; /* troque por "cover" para preencher a tela cortando as bordas */
+    display: block;
+}
+
+/* Sem interação com o player: não aparecem botões nem barra do YouTube */
+#stage video,
+#stage iframe {
+    pointer-events: none;
+}
+
+/* Player do YouTube só aparece depois que o vídeo começa a tocar */
+#yt-player {
+    opacity: 0;
+    transition: opacity .4s;
+}
+
+#yt-player.visivel {
+    opacity: 1;
+}
+
+/* Mensagem quando o departamento não tem propagandas */
+#vazio {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font: 500 24px system-ui, sans-serif;
+    text-align: center;
+    padding: 24px;
+}
+
+/* Camada transparente que captura o clique para ativar a tela cheia */
+#fs-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    cursor: pointer;
+}
+
+/* Dica exibida no começo */
+#fs-hint {
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    transform: translateX(-50%);
+    z-index: 11;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .65);
+    color: #fff;
+    font: 500 15px system-ui, sans-serif;
+    pointer-events: none;
+    transition: opacity .6s;
+}
+
+/* Esconde o cursor em tela cheia */
+:fullscreen #fs-overlay {
+    cursor: none;
+}

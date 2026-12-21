@@ -9,6 +9,7 @@ use App\Models\Departament;
 
 class DepartamentController extends Controller
 {
+    // GET /departament — formulário + lista de departamentos cadastrados
     public function departament()
     {
         $departaments = Departament::orderBy('departament_id')->get();
@@ -22,8 +23,9 @@ class DepartamentController extends Controller
         $data = $request->validate([
             'departament_id'  => 'required|integer|min:1|unique:departaments,departament_id',
             'paginate'        => 'required|integer|min:1|max:100',
-            'dep_description' => 'nullable|string|max:255',
-            'dep_texto'       => 'nullable|string|max:100',
+            'segundos'        => 'required|integer|min:1|max:600',
+            'dep_description' => 'required|string|max:120',
+            'dep_texto'       => 'nullable|string|max:255',
             'img_url'         => 'nullable|image|mimes:jpg,jpeg,png,webp,gif|max:25600',
         ]);
 

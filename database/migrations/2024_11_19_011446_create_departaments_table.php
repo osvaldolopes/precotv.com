@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('img_url')->nullable();
             $table->string('dep_texto', 255)->nullable();
             $table->integer('paginate');
+            $table->integer('segundos');
             $table->timestamps();
         });
     }

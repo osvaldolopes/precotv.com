@@ -74,7 +74,7 @@
             </footer>
         </main>
     </div>
-    <script src="{{ asset('assets/js/scripts.js') }}"></script>
+    <script src="{{ asset('assets/js/scripts.js') }}"></script>  
 </body>
 
 </html>

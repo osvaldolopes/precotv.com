@@ -2,18 +2,17 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Publicity extends Model
 {
-    use HasFactory;
-
-    protected $primaryKey = 'publicity_id';
+    protected $table = 'publicities';
+    protected $primaryKey = 'pub_id';
 
     protected $fillable = [
-        'publicity_id',
-        'publi_description',
-        'publi_url',
+        'pub_departament_id',
+        'pub_description',
+        'pub_url',
+        'pub_video',
     ];
 }

@@ -12,7 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('publicities', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('pub_id'); // chave primária
+            $table->string('pub_description', 100);
+            $table->string('pub_url', 255)->nullable();
+            $table->string('pub_video', 255)->nullable();
+            $table->integer('pub_departament_id');
             $table->timestamps();
         });
     }

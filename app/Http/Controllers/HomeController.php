@@ -7,27 +7,28 @@ use App\Models\Mercador_view;
 
 class HomeController extends Controller
 {
-    private const POR_SLIDE = 13; // linhas por tela
-
-    private const SEGUNDOS = 20; // tempo de cada tela
-
     public function home($dp_id)
     {
-        // Departamento atual (imagem, título e texto do painel)
+        // Departamento atual (imagem, título, texto, linhas por tela e segundos)
         $depto = Departament::where('departament_id', $dp_id)->firstOrFail();
+
+        // Vêm da tabela departaments (mínimo 1 para o chunk não quebrar)
+        $porSlide = max(1, (int) $depto->paginate); // linhas por tela
+        $segundos = max(1, (int) $depto->segundos); // tempo de cada tela
 
         // Produtos do departamento, já divididos em telas
         $slides = Mercador_view::where('departament_id', $dp_id)
             ->orderBy('prod_cod')
             ->get()
-            ->chunk(self::POR_SLIDE);
+            ->chunk($porSlide);
 
         return view('home', [
             'depto' => $depto,
             'slides' => $slides,
-            'porSlide' => self::POR_SLIDE,
-            'segundos' => self::SEGUNDOS,
+            'porSlide' => $porSlide,
+            'segundos' => $segundos,
             'proximaPagina' => null, // sem paginação: o JS recarrega a própria página
         ]);
+        dd($porSlide, $segundos, $slides->count());
     }
 }

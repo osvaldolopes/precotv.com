@@ -82,7 +82,7 @@
 }
 
 /* barrinha do item ativo (nível principal) */
-.sb-sidenav-dark .sb-sidenav-menu > .nav > .nav-link.active::before {
+.sb-sidenav-dark .sb-sidenav-menu>.nav>.nav-link.active::before {
   content: "";
   position: absolute;
   left: -.75rem;
@@ -174,9 +174,68 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .sb-sidenav-dark .sb-sidenav-menu .nav-link,
   .sb-sidenav-dark .sb-sidenav-menu .nav-link .sb-nav-link-icon,
   .sb-sidenav-dark .sb-sidenav-menu-nested .nav-link::before {
     transition: none;
+  }
+
+  /*--------------------------------------------------------------
+# Tabela de departamentos
+--------------------------------------------------------------*/
+  /* Tabela de departamentos: no celular cada linha vira um cartão */
+  
+}
+
+
+@media (max-width: 767.98px) {
+  .tabela-departamentos thead {
+    display: none;
+  }
+
+  .tabela-departamentos,
+  .tabela-departamentos tbody,
+  .tabela-departamentos tr,
+  .tabela-departamentos td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabela-departamentos tr {
+    border: 1px solid #dee2e6;
+    border-radius: .5rem;
+    margin-bottom: .75rem;
+    padding: .5rem .75rem;
+  }
+
+  .tabela-departamentos td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: .4rem 0;
+    border: 0;
+    text-align: right !important;
+    overflow-wrap: anywhere;
+  }
+
+  .tabela-departamentos td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 40%;
+    font-weight: 600;
+    text-align: left;
+    color: #6c757d;
+  }
+
+  .tabela-departamentos td.acoes {
+    justify-content: flex-end;
+    border-top: 1px solid #dee2e6;
+    margin-top: .25rem;
+    padding-top: .6rem;
+  }
+
+  .tabela-departamentos td.acoes::before {
+    display: none;
   }
 }

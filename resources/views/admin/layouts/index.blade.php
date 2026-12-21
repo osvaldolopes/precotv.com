@@ -19,7 +19,7 @@
 <body class="sb-nav-fixed">
     <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
         <!-- Navbar Brand-->
-        <a class="navbar-brand ps-3" href="/">Preço TV</a>
+        <a class="navbar-brand ps-3" href="{{ route('login') }}">Preço TV</a>
         <!-- Sidebar Toggle-->
         <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i
                 class="fas fa-bars"></i></button>
@@ -41,12 +41,13 @@
         <!-- Login -->
     </nav>
     @php
-        $dash = request()->is('dashboard*');
-        $tab = request()->is('tables*');
-        $pubCreate = request()->is('publicity/create*');
-        $pubList = request()->is('publicity') || request()->is('publicity/*') && !$pubCreate;
+        // Menu ativo pelo NOME da rota (não depende da URL nem da pasta do projeto)
+        $dash = request()->routeIs('dashboard', 'dashboard.*');
+        $tab = request()->routeIs('tables', 'tables.*');
+        $pubCreate = request()->routeIs('publicity');
+        $pubList = request()->routeIs('publicity.list');
         $pub = $pubCreate || $pubList;
-        $dep = request()->is('departament*');
+        $dep = request()->routeIs('departament', 'departament.*');
         $usr = request()->is('users*');
         $cad = $tab || $pub || $dep || $usr;
         $about = request()->is('abount*');
@@ -57,7 +58,7 @@
                 <div class="sb-sidenav-menu">
                     <div class="nav">
                         <div class="sb-sidenav-menu-heading">Core</div>
-                        <a class="nav-link {{ $dash ? 'active' : '' }}" href="dashboard">
+                        <a class="nav-link {{ $dash ? 'active' : '' }}" href="{{ route('dashboard') }}">
                             <div class="sb-nav-link-icon"><i class="fas fa-tachometer-alt"></i></div>
                             Dashboard
                         </a>
@@ -73,9 +74,9 @@
                         <div class="collapse {{ $cad ? 'show' : '' }}" id="collapseLayouts"
                             data-bs-parent="#sidenavAccordion">
                             <nav class="sb-sidenav-menu-nested nav accordion" id="sidenavAccordionCadastros">
-                                <a class="nav-link {{ $tab ? 'active' : '' }}" href="tables">Produtos</a>
+                                <a class="nav-link {{ $tab ? 'active' : '' }}" href="{{ route('tables') }}">Produtos</a>
 
-                                <!-- Propaganda: submenu oculto com Cadastro e Lista -->
+                                <!-- Propaganda: submenu com Cadastro e Lista -->
                                 <a class="nav-link {{ $pub ? '' : 'collapsed' }}" href="#" data-bs-toggle="collapse"
                                     data-bs-target="#collapsePropaganda" aria-expanded="{{ $pub ? 'true' : 'false' }}"
                                     aria-controls="collapsePropaganda">
@@ -85,15 +86,16 @@
                                 <div class="collapse {{ $pub ? 'show' : '' }}" id="collapsePropaganda"
                                     data-bs-parent="#sidenavAccordionCadastros">
                                     <nav class="sb-sidenav-menu-nested nav">
-                                        <a class="nav-link {{ $pubList ? 'active' : '' }}"
-                                            href="publicity">Cadastro</a>
                                         <a class="nav-link {{ $pubCreate ? 'active' : '' }}"
-                                            href="publicity/create">Lista</a>
+                                            href="{{ route('publicity') }}">Cadastro</a>
+                                        <a class="nav-link {{ $pubList ? 'active' : '' }}"
+                                            href="{{ route('publicity.list') }}">Lista</a>
                                     </nav>
                                 </div>
 
-                                <a class="nav-link {{ $dep ? 'active' : '' }}" href="departament">Departamentos</a>
-                                <a class="nav-link {{ $usr ? 'active' : '' }}" href="users">Usuarios</a>
+                                <a class="nav-link {{ $dep ? 'active' : '' }}"
+                                    href="{{ route('departament') }}">Departamentos</a>
+                                <a class="nav-link {{ $usr ? 'active' : '' }}" href="{{ url('users') }}">Usuarios</a>
                             </nav>
                         </div>
 
@@ -113,16 +115,16 @@
                                 </a>
                                 <div class="collapse" id="pagesCollapseAuth" data-bs-parent="#sidenavAccordionPages">
                                     <nav class="sb-sidenav-menu-nested nav">
-                                        <a class="nav-link" href="{{ asset('/') }}">Login</a>
-                                        <a class="nav-link" href="register">Cadastro Usuario</a>
-                                        <a class="nav-link" href="password">Esqueceu Senha</a>
+                                        <a class="nav-link" href="{{ route('login') }}">Login</a>
+                                        <a class="nav-link" href="{{ route('register') }}">Cadastro Usuario</a>
+                                        <a class="nav-link" href="{{ route('password') }}">Esqueceu Senha</a>
                                     </nav>
                                 </div>
                             </nav>
                         </div>
 
                         <div class="sb-sidenav-menu-heading">Addons</div>
-                        <a class="nav-link {{ $about ? 'active' : '' }}" href="abount">
+                        <a class="nav-link {{ $about ? 'active' : '' }}" href="{{ url('abount') }}">
                             <div class="sb-nav-link-icon"><i class="fas fa-chart-area"></i></div>
                             Sobre
                         </a>
@@ -146,9 +148,9 @@
                     <div class="d-flex align-items-center justify-content-between small">
                         <div class="text-muted">Copyright &copy; Your Website 2026</div>
                         <div>
-                            <a href="abount">Privacy Policy</a>
+                            <a href="{{ url('abount') }}">Privacy Policy</a>
                             &middot;
-                            <a href="abount">Terms &amp; Conditions</a>
+                            <a href="{{ url('abount') }}">Terms &amp; Conditions</a>
                         </div>
                     </div>
                 </div>

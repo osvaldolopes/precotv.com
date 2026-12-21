@@ -17,5 +17,6 @@ class Departament extends Model
         'img_url',
         'dep_texto',
         'paginate',
+        'segundos',
     ];
 }

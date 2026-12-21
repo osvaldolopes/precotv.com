@@ -21,8 +21,9 @@ class DepartamentSeeder extends Seeder
                 'dep_description' => 'Departamentos',  
                 'img_url' => 'departaments.png', 
                 'dep_texto' => 'No browser, você acessa diferentes departamentos alterando parâmetros na URL. 
-                                Exemplo: http://192.168.0.150/38, onde 38 é o ID da padaria. ✨',     
-                'paginate' => '16',                     
+                                Exemplo: http://192.168.0.150/38, onde 38 é o ID da padaria. ✨',
+                'segundos' => '20',                     
+                'paginate' => '1',                     
             ]);
         }
         if (!Departament::where('departament_id', '65')->first()){
@@ -33,7 +34,8 @@ class DepartamentSeeder extends Seeder
                 'dep_texto' => 'Na padaria, o aroma do pão fresco desperta os sentidos logo ao amanhecer. As vitrines
                                 estão repletas de doces e salgados, convidando todos a desfrutarem das delícias
                                 caseiras. 🥖✨',     
-                'paginate' => '16',                     
+                'segundos' => '20',
+                'paginate' => '13',                     
             ]);
         }
         if (!Departament::where('departament_id', '38')->first()){
@@ -44,7 +46,8 @@ class DepartamentSeeder extends Seeder
                 'dep_texto' => 'Na padaria, o aroma do pão fresco desperta os sentidos logo ao amanhecer. As vitrines
                                 estão repletas de doces e salgados, convidando todos a desfrutarem das delícias
                                 caseiras. 🥖✨',     
-                'paginate' => '16',                     
+                'segundos' => '20',
+                'paginate' => '13',                     
             ]);
         }
         if (!Departament::where('departament_id', '37')->first()){
@@ -53,7 +56,8 @@ class DepartamentSeeder extends Seeder
                 'dep_description' => 'Açougue',   
                 'img_url' => 'acougue.png',
                 'dep_texto' => 'No açougue, cada corte revela a arte, a precisão e o cuidado de quem transforma tradição em sabor. 🥩✨',
-                'paginate' => '16',             
+                'segundos' => '20',
+                'paginate' => '13',             
             ]);
         }
         if (!Departament::where('departament_id', '35')->first()){
@@ -63,7 +67,8 @@ class DepartamentSeeder extends Seeder
                 'img_url' => 'frios.png',
                 'dep_texto' => 'Na seção de frios, cada fatia carrega frescor, qualidade e o cuidado de quem seleciona sabores 
                                 que transformam qualquer refeição em um momento especial. 🧀✨',
-                'paginate' => '16',                              
+                'segundos' => '20',
+                'paginate' => '13',                              
             ]);
         }
         if (!Departament::where('departament_id', '32')->first()){
@@ -73,7 +78,8 @@ class DepartamentSeeder extends Seeder
                 'img_url' => 'flv.png',
                 'dep_texto' => 'Na feirinha, cada banca conta uma história, misturando sabores, cores e sorrisos que transformam 
                                 a rotina em encontro e tradição. 🥬✨',
-                'paginate' => '40',          
+                'segundos' => '20',
+                'paginate' => '26',          
             ]);
         }
     }
