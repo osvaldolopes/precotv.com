@@ -28,3 +28,6 @@
 2026-12-20 21:07:04 | INFO     | Iniciando importação | arquivo=/mnt/e1daaebf-f475-4d80-a50d-28f7478d3641/PROJETOS/uptabela.com/assets/itensmgv.txt | tabela=mercador_parcials
 2026-12-20 21:07:04 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
 2026-12-20 21:07:05 | INFO     | Importação concluída | inseridos=1368 | duração=1.41s | data=2026-12-20 21:07:04
+2026-12-23 14:01:31 | INFO     | Iniciando importação | arquivo=/mnt/e1daaebf-f475-4d80-a50d-28f7478d3641/PROJETOS/uptabela.com/assets/itensmgv.txt | tabela=mercador_parcials
+2026-12-23 14:01:31 | INFO     | Leitura concluída | válidos=1368 | ignoradas=0 | com_erro=0
+2026-12-23 14:01:33 | INFO     | Importação concluída | inseridos=1368 | duração=1.96s | data=2026-12-23 14:01:31

@@ -18,6 +18,10 @@
                 </a>
             </div>
 
+            @if (session('success'))
+                <div class="alert alert-success">{{ session('success') }}</div>
+            @endif
+
             <div class="card prop-card mb-4">
                 <div class="card-body p-4">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
@@ -83,7 +87,7 @@
                                                 {{ $mercador_view->created_at->format('d/m/Y H:i') }}</td>
                                             <td>
                                                 <a class="btn btn-sm btn-outline-primary text-nowrap"
-                                                    href="{{ route('update') }}">
+                                                    href="{{ route('produtos.edit', $mercador_view->id) }}">
                                                     <i class="fas fa-sync-alt me-1"></i>Atualizar
                                                 </a>
                                             </td>

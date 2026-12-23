@@ -32,68 +32,67 @@
                                 </div>
                             </div>
 
-                            <form method="GET" action="{{ route('update') }}">
+                            <form method="POST" action="{{ route('produtos.update', $produto->id) }}">
+                                @csrf
+                                @method('PUT')
+
                                 <div class="row g-3 mb-4">
                                     <div class="col-md-6">
-                                        <label for="name" class="form-label fw-medium">Código do produto</label>
-                                        <div class="input-group has-validation">
+                                        <label for="prod_cod" class="form-label fw-medium">Código do produto</label>
+                                        <div class="input-group">
                                             <span class="input-group-text"><i class="fas fa-barcode"></i></span>
-                                            <input type="number" id="name" name="name"
-                                                class="form-control @error('name') is-invalid @enderror"
-                                                value="{{ old('name') }}" placeholder="Ex.: 1234">
-                                            @error('name')
-                                                <div class="invalid-feedback">{{ $message }}</div>
-                                            @enderror
+                                            <input type="text" id="prod_cod" class="form-control" value="{{ $produto->prod_cod }}" readonly>
                                         </div>
                                     </div>
-
                                     <div class="col-md-6">
-                                        <label for="departamento" class="form-label fw-medium">Departamento</label>
+                                        <label for="departament_id" class="form-label fw-medium">Departamento</label>
                                         <div class="input-group has-validation">
                                             <span class="input-group-text"><i class="fas fa-store"></i></span>
-                                            <input type="number" id="departamento" name="departamento"
-                                                class="form-control @error('departamento') is-invalid @enderror"
-                                                value="{{ old('departamento') }}" placeholder="Ex.: 1">
-                                            @error('departamento')
+                                            <select id="departament_id" name="departament_id"
+                                                class="form-select @error('departament_id') is-invalid @enderror">
+                                                @foreach ($departamentos as $id => $nome)
+                                                    <option value="{{ $id }}" @selected(old('departament_id', $produto->departament_id) == $id)>
+                                                        {{ $nome }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            @error('departament_id')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
                                     </div>
-
                                     <div class="col-12">
-                                        <label for="email" class="form-label fw-medium">Descrição</label>
+                                        <label for="prod_description" class="form-label fw-medium">Descrição</label>
                                         <div class="input-group has-validation">
                                             <span class="input-group-text"><i class="fas fa-align-left"></i></span>
-                                            <input type="text" id="email" name="email"
-                                                class="form-control @error('email') is-invalid @enderror"
-                                                value="{{ old('email') }}" placeholder="Entre com uma descrição">
-                                            @error('email')
+                                            <input type="text" id="prod_description" name="prod_description"
+                                                class="form-control @error('prod_description') is-invalid @enderror"
+                                                value="{{ old('prod_description', $produto->prod_description) }}">
+                                            @error('prod_description')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
                                     </div>
-
                                     <div class="col-md-6">
-                                        <label for="last_name" class="form-label fw-medium">Preço</label>
+                                        <label for="valor" class="form-label fw-medium">Preço</label>
                                         <div class="input-group has-validation">
                                             <span class="input-group-text">R$</span>
-                                            <input type="text" inputmode="decimal" id="last_name" name="last_name"
-                                                class="form-control @error('last_name') is-invalid @enderror"
-                                                value="{{ old('last_name') }}" placeholder="0,00">
-                                            @error('last_name')
+                                            <input type="text" id="valor" name="valor" inputmode="decimal" placeholder="0,00"
+                                                class="form-control @error('valor') is-invalid @enderror"
+                                                value="{{ old('valor', str_replace('.', ',', $produto->valor ?? '')) }}">
+                                            @error('valor')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
                                     </div>
-
                                     <div class="col-md-6">
-                                        <label for="oferta" class="form-label fw-medium">Oferta</label>
+                                        <label for="PrecoOferta" class="form-label fw-medium">Oferta</label>
                                         <div class="input-group has-validation">
-                                            <span class="input-group-text"><i class="fas fa-tag"></i></span>
-                                            <input type="text" id="oferta" name="oferta"
-                                                class="form-control @error('oferta') is-invalid @enderror"
-                                                value="{{ old('oferta') }}" placeholder="Informe a oferta">
-                                            @error('oferta')
+                                            <span class="input-group-text">R$</span>
+                                            <input type="text" id="PrecoOferta" name="PrecoOferta" inputmode="decimal" placeholder="0,00"
+                                                class="form-control @error('PrecoOferta') is-invalid @enderror"
+                                                value="{{ old('PrecoOferta', str_replace('.', ',', $produto->PrecoOferta ?? '')) }}">
+                                            @error('PrecoOferta')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
                                         </div>
@@ -101,7 +100,7 @@
                                 </div>
 
                                 <div class="d-flex justify-content-end gap-2 pt-3 border-top">
-                                    <button type="reset" class="btn btn-light">Limpar</button>
+                                    <a href="{{ route('tables') }}" class="btn btn-light">Cancelar</a>
                                     <button type="submit" class="btn btn-primary">
                                         <i class="fas fa-check me-2"></i>Atualizar
                                     </button>
