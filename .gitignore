@@ -3,8 +3,8 @@
 /public/build
 /public/hot
 /public/storage
-/public/log.log
-/logos/importacao.log
+log.log
+importacao.log
 /storage/*.key
 /vendor
 .env
