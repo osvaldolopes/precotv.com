@@ -6,6 +6,7 @@ use App\Models\Mercador_view;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
+
 class MercadorViewController extends Controller
 {
     public function tables(Request $request)
@@ -49,11 +50,27 @@ class MercadorViewController extends Controller
             'valor'            => 'required|numeric|min:0',
             'PrecoOferta'      => 'nullable|numeric|min:0',
         ]);
+        
+        DB::transaction(function () use ($produto, $dados) {
+            DB::table('products')
+                ->where('id', $produto->id)
+                ->update([
+                    'prod_description' => $dados['prod_description'],
+                    'departament_id'   => $dados['departament_id'],
+                    'updated_at'       => now(),
+                ]);
 
-        $produto->forceFill($dados)->save();
+            DB::table('mercador_parcials')
+                ->where('codigoint', $produto->prod_cod)
+                ->update([
+                    'valor'       => $dados['valor'],
+                    'PrecoOferta' => $dados['PrecoOferta'] ?? null,
+                    'updated_at'  => now(),
+                ]);
+        });
 
         return redirect()
-            ->route('tables', ['departamento' => $produto->departament_id])
+            ->route('tables', ['departamento' => $dados['departament_id']])
             ->with('success', 'Produto atualizado com sucesso!');
     }
 

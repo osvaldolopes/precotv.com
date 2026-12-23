@@ -288,3 +288,42 @@ body {
         display: none;
     }
 }
+
+/* Modo TV: camada transparente que captura o clique para ativar a tela cheia */
+#fs-overlay {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    cursor: pointer;
+}
+
+/* Dica exibida no começo */
+#fs-hint {
+    position: fixed;
+    left: 50%;
+    bottom: 32px;
+    transform: translateX(-50%);
+    z-index: 11;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .65);
+    color: #fff;
+    font: 500 15px system-ui, sans-serif;
+    pointer-events: none;
+    transition: opacity .6s;
+}
+
+/* Mantém o link "Entrar" clicável acima da camada */
+.rodape a {
+    position: relative;
+    z-index: 12;
+}
+
+/* Esconde o cursor em tela cheia */
+:fullscreen,
+:fullscreen * {
+    cursor: none !important;
+}

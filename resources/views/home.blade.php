@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">    
+        rel="stylesheet">
     <link href="{{ asset('assets/css/home.css') }}" rel="stylesheet">
     <script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/js/all.min.js" crossorigin="anonymous">
     </script>
@@ -74,7 +74,11 @@
             </footer>
         </main>
     </div>
-    <script src="{{ asset('assets/js/scripts.js') }}"></script>  
+
+    <div id="fs-overlay"></div>
+    <div id="fs-hint">Clique para tela cheia</div>
+
+    <script src="{{ asset('assets/js/scripts.js') }}"></script>
 </body>
 
 </html>
