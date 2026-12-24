@@ -1,3 +1,7 @@
+# git rm --cached logs/importacao.log public/log.log
+# git commit -m "Para de rastrear os logs"
+# git push
+
 /.phpunit.cache
 /node_modules
 /public/build
