@@ -79,7 +79,7 @@
                                             <span class="input-group-text">R$</span>
                                             <input type="text" id="valor" name="valor" inputmode="decimal" placeholder="0,00"
                                                 class="form-control @error('valor') is-invalid @enderror"
-                                                value="{{ old('valor', str_replace('.', ',', $produto->valor ?? '')) }}">
+                                                value="{{ old('valor', str_replace('.', ',', $produto->valor ?? '')) }}" readonly>
                                             @error('valor')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
@@ -91,7 +91,7 @@
                                             <span class="input-group-text">R$</span>
                                             <input type="text" id="PrecoOferta" name="PrecoOferta" inputmode="decimal" placeholder="0,00"
                                                 class="form-control @error('PrecoOferta') is-invalid @enderror"
-                                                value="{{ old('PrecoOferta', str_replace('.', ',', $produto->PrecoOferta ?? '')) }}">
+                                                value="{{ old('PrecoOferta', str_replace('.', ',', $produto->PrecoOferta ?? '')) }}" readonly>
                                             @error('PrecoOferta')
                                                 <div class="invalid-feedback">{{ $message }}</div>
                                             @enderror
