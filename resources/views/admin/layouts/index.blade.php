@@ -30,15 +30,18 @@
                     data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
                     <li><a class="dropdown-item" href="#!">Configuração</a></li>
-                    <li><a class="dropdown-item" href="#!">Trocar Usuario</a></li>
+                    <li><button type="submit" form="logout-form" class="dropdown-item">Trocar Usuario</button></li>
                     <li>
                         <hr class="dropdown-divider" />
                     </li>
-                    <li><a class="dropdown-item" href="#!">Logout</a></li>
+                    <li><button type="submit" form="logout-form" class="dropdown-item">Logout</button></li>
                 </ul>
             </li>
         </ul>
         <!-- Login -->
+        <form id="logout-form" method="POST" action="{{ route('logout') }}" class="d-none">
+            @csrf
+        </form>
     </nav>
     @php
         // Menu ativo pelo NOME da rota (não depende da URL nem da pasta do projeto)
@@ -48,7 +51,7 @@
         $pubList = request()->routeIs('publicity.list');
         $pub = $pubCreate || $pubList;
         $dep = request()->routeIs('departament', 'departament.*');
-        $usr = request()->is('users*');
+        $usr = request()->routeIs('users.*');
         $cad = $tab || $pub || $dep || $usr;
         $about = request()->is('abount*');
     @endphp
@@ -74,12 +77,13 @@
                         <div class="collapse {{ $cad ? 'show' : '' }}" id="collapseLayouts"
                             data-bs-parent="#sidenavAccordion">
                             <nav class="sb-sidenav-menu-nested nav accordion" id="sidenavAccordionCadastros">
-                                <a class="nav-link {{ $tab ? 'active' : '' }}" href="{{ route('tables') }}">Produtos</a>
+                                <a class="nav-link {{ $tab ? 'active' : '' }}"
+                                    href="{{ route('tables') }}">Produtos</a>
 
                                 <!-- Propaganda: submenu com Cadastro e Lista -->
-                                <a class="nav-link {{ $pub ? '' : 'collapsed' }}" href="#" data-bs-toggle="collapse"
-                                    data-bs-target="#collapsePropaganda" aria-expanded="{{ $pub ? 'true' : 'false' }}"
-                                    aria-controls="collapsePropaganda">
+                                <a class="nav-link {{ $pub ? '' : 'collapsed' }}" href="#"
+                                    data-bs-toggle="collapse" data-bs-target="#collapsePropaganda"
+                                    aria-expanded="{{ $pub ? 'true' : 'false' }}" aria-controls="collapsePropaganda">
                                     Propaganda
                                     <div class="sb-sidenav-collapse-arrow"><i class="fas fa-angle-down"></i></div>
                                 </a>
@@ -95,7 +99,8 @@
 
                                 <a class="nav-link {{ $dep ? 'active' : '' }}"
                                     href="{{ route('departament') }}">Departamentos</a>
-                                <a class="nav-link {{ $usr ? 'active' : '' }}" href="{{ url('users') }}">Usuarios</a>
+                                <a class="nav-link {{ $usr ? 'active' : '' }}"
+                                    href="{{ route('users.index') }}">Usuarios</a>
                             </nav>
                         </div>
 
@@ -130,12 +135,18 @@
                         </a>
                     </div>
                 </div>
-                <div class="sb-sidenav-footer">
-                    <div class="sb-avatar">FS</div>
+                <div class="sb-sidenav-footer d-flex align-items-center gap-2">
+                    <div class="sb-avatar">
+                        {{ mb_strtoupper(mb_substr(auth()->user()?->name ?? '', 0, 1) . mb_substr(auth()->user()?->last_name ?? '', 0, 1)) }}
+                    </div>
                     <div class="sb-user">
                         <div class="small">Logado como</div>
-                        <strong>Fulano da Silva</strong>
+                        <strong>{{ auth()->user()?->name }} {{ auth()->user()?->last_name }}</strong>
                     </div>
+                    <button type="submit" form="logout-form" class="btn btn-sm btn-outline-light ms-auto"
+                        title="Sair" aria-label="Sair">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
                 </div>
             </nav>
         </div>
