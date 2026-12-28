@@ -8,6 +8,8 @@
     <meta name="description" content="" />
     <meta name="author" content="" />
     <title>Dashboard - </title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('assets/img/favicon.svg') }}">
+
     <link href="https://cdn.jsdelivr.net/npm/simple-datatables@latest/dist/style.css" rel="stylesheet" />
     <link href="{{ asset('./assets/css/styles.css') }}" rel="stylesheet" />
     <link href="{{ asset('./assets/css/sidebar.css') }}" rel="stylesheet" />
@@ -120,7 +122,7 @@
                                 </a>
                                 <div class="collapse" id="pagesCollapseAuth" data-bs-parent="#sidenavAccordionPages">
                                     <nav class="sb-sidenav-menu-nested nav">
-                                        <a class="nav-link" href="{{ route('login') }}">Login</a>                                        
+                                        <a class="nav-link" href="{{ route('login') }}">Login</a>
                                         <a class="nav-link" href="{{ route('password') }}">Esqueceu Senha</a>
                                     </nav>
                                 </div>

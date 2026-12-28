@@ -5,7 +5,8 @@
             <div class="card-body p-4 p-md-5">
                 <div class="text-center mb-4">
                     <div class="login-logo d-inline-flex align-items-center justify-content-center mb-3">
-                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <rect x="3" y="5" width="18" height="14" rx="2" />
                             <path d="m3 7 9 6 9-6" />
                         </svg>
@@ -16,12 +17,13 @@
 
                 <form>
                     <div class="form-floating mb-4">
-                        <input class="form-control" id="inputEmail" type="email" placeholder="name@example.com" autocomplete="email" />
+                        <input class="form-control" id="inputEmail" type="email" placeholder="name@example.com"
+                            autocomplete="email" />
                         <label for="inputEmail">E-mail</label>
                     </div>
 
                     <div class="d-grid">
-                        <a class="btn btn-lg login-btn" href="/">Enviar link</a>
+                        <button type="submit" class="btn btn-lg login-btn">Enviar link</button>
                     </div>
 
                     <div class="text-center mt-3">
