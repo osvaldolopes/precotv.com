@@ -1,34 +1,7 @@
-/*--------------------------------------------------------------
-# Property Cards Section Form tables
+@charset "UTF-8";
 /**
-* Template Name: PREÇO TV - v1.0.0
-* Css Author: PREÇO TV
-* Description: Template CSS for PREÇO TV
-* tables.css
-*/
---------------------------------------------------------------*/
-.prop-card {
-  border: 0;
-  border-radius: 1rem;
-  box-shadow: 0 .5rem 1.5rem rgba(15, 23, 42, .08);
-}
-
-.prop-icon {
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  border-radius: .85rem;
-  font-size: 1.25rem;
-  color: #0d6efd;
-  background: rgba(13, 110, 253, .1);
-}
-
-.prop-card .btn {
-  border-radius: .75rem;
-  font-weight: 500;
-}
+ * PREÇO TV - tables.css
+ */
 
 .prop-card .form-select {
   border-radius: .75rem;
@@ -54,4 +27,31 @@
 .prop-card .form-check-input:checked {
   background-color: rgb(146, 2, 2);
   border-color: rgb(146, 2, 2);
+}
+
+/* Celular: rótulos das colunas da lista de produtos */
+@media (max-width: 768px) {
+  #datatablesSimple tbody td:nth-child(2)::before {
+    content: "Descrição";
+  }
+
+  #datatablesSimple tbody td:nth-child(3)::before {
+    content: "Preço";
+  }
+
+  #datatablesSimple tbody td:nth-child(4)::before {
+    content: "Promoção";
+  }
+
+  #datatablesSimple tbody td:nth-child(5)::before {
+    content: "Cadastro";
+  }
+
+  #datatablesSimple tbody td:nth-child(6)::before {
+    content: "Atualizar";
+  }
+
+  #datatablesSimple tbody td:nth-child(7)::before {
+    content: "Selecionar";
+  }
 }

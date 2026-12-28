@@ -1,6 +1,5 @@
 @extends('admin.layouts.index')
-@section('content')
-    <link href="{{ asset('assets/css/tables.css') }}" rel="stylesheet">
+@section('content')   
     <main>
         <div class="container-fluid px-4">
             {{-- Cabeçalho --}}

@@ -1,9 +1,6 @@
 /**
-* Template Name: PREÇO TV - v1.0.0
-* Css Author: PREÇO TV
-* Description: Template CSS for PREÇO TV
-* home.css
-*/
+ * PREÇO TV - home.css
+ */
 
 * {
     box-sizing: border-box;
@@ -237,22 +234,20 @@ body {
     background: #ef4444;
 }
 
+/* z-index mantém o link "Entrar" clicável acima da camada de tela cheia */
 .rodape a {
     color: #64748b;
     text-decoration: none;
     margin-left: 1.5vw;
+    position: relative;
+    z-index: 12;
 }
 
 /* Celular ou TV em pé */
 @media (orientation: portrait) {
     .cabecalho {
         text-align: center;
-        height: 6vh;
         font-size: 1.3vh;
-        font-weight: 700;
-        letter-spacing: .2em;
-        color: #94a3b8;
-        border-bottom: 2px solid #ef4444;
     }
 
     .tela {
@@ -315,12 +310,6 @@ body {
     font: 500 15px system-ui, sans-serif;
     pointer-events: none;
     transition: opacity .6s;
-}
-
-/* Mantém o link "Entrar" clicável acima da camada */
-.rodape a {
-    position: relative;
-    z-index: 12;
 }
 
 /* Esconde o cursor em tela cheia */
