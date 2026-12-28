@@ -10,7 +10,7 @@
                 $cards = [
                     [
                         'titulo' => 'Usuários cadastrados',
-                        'valor' => 2,
+                        'valor' => $totalUsuarios,
                         'acao' => 'Ver usuários',
                         'link' => url('users'),
                         'icone' => 'fa-users',

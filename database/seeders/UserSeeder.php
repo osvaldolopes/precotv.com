@@ -19,7 +19,8 @@ class UserSeeder extends Seeder
                 'name' => 'Adm',
                 'last_name' => 'Administrador',
                 'email' => 'admin@admin.com',
-                'password' => Hash::make('adm123', ['rounds' => 12])
+                'email_verified_at' => date('D, d M Y H:i:s'),
+                'password' => Hash::make('Admin!@2026', ['rounds' => 12])
             ]);
         }
     }

@@ -27,8 +27,9 @@ class UserController extends Controller
 
         if (Auth::attempt($credenciais, $request->boolean('remember'))) {
             $request->session()->regenerate();
+            $request->session()->forget('url.intended');
 
-            return redirect()->intended(route('dashboard'));
+            return redirect()->route('dashboard');
         }
 
         return back()

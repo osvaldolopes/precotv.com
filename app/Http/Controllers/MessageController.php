@@ -68,4 +68,9 @@ class MessageController extends Controller
             ->with('mensagem', $mensagem)
             ->with('tipo', $tipo);
     }
+
+    public function about()
+    {
+        return view('admin.about');
+    }
 }

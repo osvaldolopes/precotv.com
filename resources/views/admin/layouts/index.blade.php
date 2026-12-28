@@ -29,7 +29,7 @@
                 <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button"
                     data-bs-toggle="dropdown" aria-expanded="false"><i class="fas fa-user fa-fw"></i></a>
                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                    <li><a class="dropdown-item" href="#!">Configuração</a></li>
+                    <li><a class="dropdown-item" href="users">Configuração</a></li>
                     <li><button type="submit" form="logout-form" class="dropdown-item">Trocar Usuario</button></li>
                     <li>
                         <hr class="dropdown-divider" />
@@ -53,7 +53,7 @@
         $dep = request()->routeIs('departament', 'departament.*');
         $usr = request()->routeIs('users.*');
         $cad = $tab || $pub || $dep || $usr;
-        $about = request()->is('abount*');
+        $about = request()->is('about*');
     @endphp
     <div id="layoutSidenav">
         <div id="layoutSidenav_nav">
@@ -120,8 +120,7 @@
                                 </a>
                                 <div class="collapse" id="pagesCollapseAuth" data-bs-parent="#sidenavAccordionPages">
                                     <nav class="sb-sidenav-menu-nested nav">
-                                        <a class="nav-link" href="{{ route('login') }}">Login</a>
-                                        <a class="nav-link" href="{{ route('register') }}">Cadastro Usuario</a>
+                                        <a class="nav-link" href="{{ route('login') }}">Login</a>                                        
                                         <a class="nav-link" href="{{ route('password') }}">Esqueceu Senha</a>
                                     </nav>
                                 </div>
@@ -129,7 +128,7 @@
                         </div>
 
                         <div class="sb-sidenav-menu-heading">Addons</div>
-                        <a class="nav-link {{ $about ? 'active' : '' }}" href="{{ url('abount') }}">
+                        <a class="nav-link {{ $about ? 'active' : '' }}" href="{{ url('about') }}">
                             <div class="sb-nav-link-icon"><i class="fas fa-chart-area"></i></div>
                             Sobre
                         </a>
@@ -159,9 +158,9 @@
                     <div class="d-flex align-items-center justify-content-between small">
                         <div class="text-muted">Copyright &copy; Your Website 2026</div>
                         <div>
-                            <a href="{{ url('abount') }}">Privacy Policy</a>
+                            <a href="{{ url('about') }}">Privacy Policy</a>
                             &middot;
-                            <a href="{{ url('abount') }}">Terms &amp; Conditions</a>
+                            <a href="{{ url('about') }}">Terms &amp; Conditions</a>
                         </div>
                     </div>
                 </div>

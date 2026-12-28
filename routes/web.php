@@ -32,7 +32,7 @@ Route::get('/{dp_id}', [HomeController::class, 'home'])
 
 //LOGIN
 Route::get('/', [UserController::class, 'login'])->name('login');
-Route::post('/', [UserController::class, 'authenticate'])
+Route::post('/login', [UserController::class, 'authenticate'])
     ->middleware('throttle:5,1')
     ->name('login.authenticate');
 Route::get('/password', [UserController::class, 'password'])->name('password');
@@ -103,4 +103,7 @@ Route::middleware('auth')->group(function () {
     //LOGS DO SISTEMA
     Route::get('/log', [MessageController::class, 'log'])->name('log');
     Route::get('/executarpython', [MessageController::class, 'executarpython'])->name('executarpython');
+
+    //ABOUT
+    Route::get('/about', [MessageController::class, 'about'])->name('about');
 });
