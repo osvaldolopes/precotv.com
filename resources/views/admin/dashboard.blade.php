@@ -152,7 +152,7 @@
                                                 {{ $mercado->created_at->format('d/m/Y H:i') }}</td>
                                             <td>
                                                 <div class="form-check form-switch">
-                                                    <input class="form-check-input item-check" type="checkbox"
+                                                    <input class="form-check-input item-check check-azul" type="checkbox"
                                                         data-id="{{ $mercado->id_parcials }}"
                                                         aria-label="Selecionar {{ $mercado->descricao_completa }}">
                                                 </div>
@@ -166,5 +166,5 @@
                 </div>
             </div>
         </div>
-    </main>    
+    </main>
 @endsection

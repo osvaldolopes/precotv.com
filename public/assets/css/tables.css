@@ -29,6 +29,16 @@
   border-color: rgb(146, 2, 2);
 }
 
+.prop-card .form-check-input.check-azul:checked {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.prop-card .form-check-input.check-azul:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 .25rem rgba(13, 110, 253, .25);
+}
+
 /* Celular: rótulos das colunas da lista de produtos */
 @media (max-width: 768px) {
   #datatablesSimple tbody td:nth-child(2)::before {
