@@ -10,6 +10,7 @@
 ## INICIAR O PROJETO
 
 - git clone https://github.com/osvaldolopes/precotv.com.git
+- composer update
 - composer install
 - Duplicar o arquivo .env.example para um arquivo .env
 - php artisan key:generate
